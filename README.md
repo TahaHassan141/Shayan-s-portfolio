@@ -8,7 +8,7 @@ Everything visible on the site lives in the `CONTENT` object near the bottom of 
 
 - name, role, city, time zone, email and links
 - projects, where a project with the full case-study fields gets its own case-study page
-- experience, toolbox, about text, writing and archive
+- experience, toolbox, about text and archive
 
 All current text is **sample content**. Replace it with your own real work before sharing the link.
 
@@ -16,7 +16,11 @@ All current text is **sample content**. Replace it with your own real work befor
 
 Routing uses `#hash` links, so it works on any static host:
 
-`#home` · `#work` · `#case-<slug>` · `#about` · `#writing` · `#contact`
+`#home` · `#work` · `#case-<slug>` · `#about` · `#contact`
+
+## Intro loader
+
+On first load the site counts from 1 to 100%, writing each step in a different language. The languages are the `NAT` and `LAT` lists in the small script right after `<body>`. Visitors who turn on reduced motion skip it.
 
 ## Colours
 

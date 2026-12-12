@@ -205,6 +205,27 @@ pre.code .k{color:var(--ink);font-weight:500}
 .next{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-block:64px;border-top:1px solid var(--ln)}
 .next b{display:block;font-weight:300;font-size:clamp(56px,6.7vw,96px);letter-spacing:-.04em;line-height:1;margin-top:12px}
 .next svg{color:var(--or);transition:transform .3s}.next:hover svg{transform:translate(6px,-6px)}
+
+/* approach + pinned pipeline */
+.appr{padding-bottom:clamp(48px,6vw,96px)}
+.pin{position:relative;height:calc(100vh + (var(--n) - 1) * 60vh)}
+.pin-in{position:sticky;top:136px;height:calc(100vh - 152px);display:flex;flex-direction:column;justify-content:center;gap:28px}
+.pin-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.pin-top h2{font-weight:300;font-size:clamp(36px,4.2vw,56px);letter-spacing:-.04em;line-height:1;margin:16px 0 12px}
+.pin-top p{margin:0;max-width:560px;font-size:18px;color:var(--ink2);min-height:2.4em}
+.swap{animation:swap .5s var(--ease)}@keyframes swap{from{opacity:0;transform:translateY(10px)}}
+.steps{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px}
+.step{position:relative;display:flex;flex-direction:column;gap:6px;height:clamp(220px,34vh,320px);padding:20px;text-align:left;border:1px solid var(--ln);border-radius:12px;background:var(--card);overflow:hidden;cursor:pointer;transition:background .5s var(--ease),border-color .5s,color .5s,transform .4s var(--ease),box-shadow .4s}
+.step .t{color:var(--mu);transition:color .5s}.step .n{font-size:18px;letter-spacing:-.01em}
+.step .d{display:none;font-size:14px;line-height:1.45}
+.step .glass{position:absolute;right:-8%;bottom:-10%;width:78%;aspect-ratio:1;color:var(--or);opacity:0;transform:translateY(30px) scale(.8) rotate(-8deg);transition:opacity .6s,transform .9s var(--ease),color .5s;pointer-events:none}
+.step.on{background:var(--or);border-color:var(--or);color:#fff;box-shadow:0 20px 40px rgba(234,88,12,.25)}
+.step.on .t{color:#ffe4d6}.step.on .glass{color:#fff;opacity:1;transform:none}
+.step:not(.on):hover{transform:translateY(-4px);border-color:#d4d4d4;background:linear-gradient(180deg,var(--card),#fff6f0)}
+.step:not(.on):hover .glass{opacity:.32;transform:translateY(12px) scale(.9) rotate(-4deg)}
+.pin-bar{height:2px;background:var(--ln);border-radius:2px;overflow:hidden}.pin-bar i{display:block;height:100%;width:0;background:var(--or);transition:width .5s var(--ease)}
+@media(max-width:860px){.pin{height:auto}.pin-in{position:static;height:auto;padding-block:24px}.pin-top p,#stCount,.pin-bar{display:none}.pin-top h2{display:none}
+  .steps{grid-template-columns:1fr;gap:12px}.step{height:auto;min-height:170px;padding-right:40%}.step .d{display:block;opacity:.85}.step .glass{width:46%;right:-4%;bottom:-6%}}
 /* about */
 .ab{display:grid;grid-template-columns:520px minmax(0,1fr);gap:80px;padding-top:64px;padding-bottom:96px}
 .portrait{aspect-ratio:520/660;background:var(--ln);border-radius:4px;position:relative;overflow:hidden}.portrait canvas{width:100%;height:100%;display:block}.portrait .mono{position:absolute;left:20px;bottom:20px}
@@ -290,7 +311,7 @@ const CONTENT = {
       context:['Model updates kept breaking things nobody had tested.','The support assistant was rebuilt on a new model every few weeks. Each upgrade fixed some answers and quietly broke others, and the team only found out from customer tickets.','My goal: make every model or prompt change measurable before it ships, without slowing a team that deploys daily.'],
       approach:[['Trace everything','Instrumented every model call, tool call and retrieval with OpenTelemetry spans.'],['Turn traces into evals','Any bad trace becomes a test case with one click, so the suite grows from real failures.'],['Gate releases on evals','CI runs the suite on every PR and blocks a merge when scores regress.']],
       results:[['40M','model calls traced every month'],['−72%','regressions reaching users'],['6 min','from pull request to eval report']],
-      pipeline:[['Pull request','0:00'],['Lint & test','1:40'],['Eval suite','4:10',1],['Canary 5%','5:30'],['Production','6:00']],
+      pipeline:[['Pull request','0:00','Every change to a prompt, model or tool opens a pull request, like any other code.'],['Lint & test','1:40','Unit tests and type checks run in parallel before anything slower starts.'],['Eval suite','4:10','1,240 real cases from past traces are scored. A drop in any score blocks the merge.'],['Canary 5%','5:30','The new version serves 5% of traffic while live scores are compared with the old one.'],['Production','6:00','If live scores hold for ten minutes, it rolls out to everyone automatically.']],
       trace:[['request',0,1],['retrieve.docs',.03,.2,1],['vector.search',.05,.08,2],['llm.generate',.25,.54,1,'hi'],['tool.search_orders',.32,.16,2],['tool.refund_policy',.5,.1,2],['eval.groundedness',.8,.11,1,'ev'],['eval.tone',.82,.08,1,'ev'],['respond',.93,.06,1]],
       files:{ name:'tracewise', children:[
         { name:'api', children:[{name:'routes.py',code:'from fastapi import APIRouter\nfrom .traces import list_traces\n\nrouter = APIRouter(prefix="/v1")\n\n@router.get("/traces")\ndef traces(limit: int = 50):\n    return list_traces(limit=limit)'}]},
@@ -309,7 +330,7 @@ const CONTENT = {
       context:['One database, every team, all the incidents.','Payments, payouts and reporting all shared one Postgres schema. Every release needed four teams to coordinate, and peak traffic made latency unpredictable.','I proposed an event-sourced core: one append-only log as the source of truth, with each team owning its own read models.'],
       approach:[['Strangle, don’t rewrite','Moved one payment flow at a time behind the existing API.'],['Idempotent by default','Every command carries a key, so retries are always safe.'],['Prove it with replays','Replayed a year of production events against the new core before cut-over.']],
       results:[['−61%','p99 latency at peak'],['0','lost transactions in the migration'],['3×','faster release cadence']],
-      pipeline:[['Pull request','0:00'],['Unit & contract','2:10'],['Replay test','7:30',1],['Shadow traffic','2 days'],['Production','—']],
+      pipeline:[['Pull request','0:00','Changes to the core land in small PRs behind the existing payments API.'],['Unit & contract','2:10','Contract tests check that every service still reads events the way it expects.'],['Replay test','7:30','A year of real production events is replayed against the new code and balances compared.'],['Shadow traffic','2 days','The new core processes live traffic in parallel, without affecting a single customer.'],['Production','—','Once shadow results match to the cent, traffic switches over one flow at a time.']],
       files:{ name:'ledger', children:[
         { name:'cmd', children:[{name:'main.go',code:'func main() {\n\tcfg := config.Load()\n\tsrv := ledger.NewServer(cfg)\n\tlog.Fatal(srv.ListenAndServe())\n}'}]},
         { name:'internal', open:true, children:[{ name:'ledger', open:true, children:[
@@ -325,7 +346,7 @@ const CONTENT = {
       context:['One customer’s batch job could slow down everyone’s API.','All tenants shared one pool of workers. A single bulk import could saturate it and push every other customer into timeouts.','I designed per-tenant fair queuing at the gateway, so heavy users slow themselves down instead of everyone else.'],
       approach:[['Measure per tenant','Added tenant-level metrics so we could finally see who used what.'],['Shared token buckets','Limits shared across gateway nodes with atomic Redis scripts.'],['Fair queuing','Weighted queues let bursty tenants wait their turn without starving anyone.']],
       results:[['3k','tenants on one cluster'],['−94%','timeouts caused by other tenants'],['<1 ms','added latency at p50']],
-      pipeline:[['Pull request','0:00'],['Unit tests','1:20'],['Load test','6:00',1],['Canary 10%','30 min'],['Production','—']],
+      pipeline:[['Pull request','0:00','Gateway changes start as one PR with the config and the code together.'],['Unit tests','1:20','The queueing and rate-limit logic is tested against simulated tenants.'],['Load test','6:00','A noisy-tenant scenario runs at 3× peak to prove nobody else slows down.'],['Canary 10%','30 min','10% of gateway nodes take the change while per-tenant latency is watched.'],['Production','—','Rolled out node by node, with an instant config rollback if latency moves.']],
       files:{ name:'relay', children:[
         { name:'filters', open:true, children:[
           {name:'fairqueue.go',main:true,code:'func (q *FairQueue) Next() *Request {\n    for i := 0; i < len(q.tenants); i++ {\n        t := q.tenants[q.cursor]\n        q.cursor = (q.cursor + 1) % len(q.tenants)\n        t.deficit += t.weight\n        if t.deficit >= 1 && t.queue.Len() > 0 {\n            t.deficit--\n            return t.queue.Pop()\n        }\n    }\n    return nil\n}'},
@@ -339,7 +360,7 @@ const CONTENT = {
       context:['Deploys took 38 minutes, so people batched risky changes.','Builds ran one after another, tests weren’t cached and every service had its own deploy scripts. Slow deploys meant bigger, riskier releases.','I rebuilt the pipeline around caching, parallel jobs and one shared deploy action every service could use.'],
       approach:[['Cache everything','Layer and dependency caching cut build time by two thirds.'],['Parallel tests','Split the suite across eight runners using timing data.'],['One deploy action','A shared, versioned action replaced 14 copies of shell scripts.']],
       results:[['6 min','deploy time, down from 38'],['4×','more deploys per week'],['0','failed rollbacks in six months']],
-      pipeline:[['Pull request','0:00'],['Build (cached)','0:42'],['Tests × 8','1:58',1],['Staging','4:10'],['Production','6:00']],
+      pipeline:[['Pull request','0:00','Any service opens a PR; the shared deploy action takes it from there.'],['Build (cached)','0:42','Docker layers and dependencies come from cache, so builds take seconds, not minutes.'],['Tests × 8','1:58','The test suite splits across eight runners, balanced by past timing data.'],['Staging','4:10','The build deploys to staging and runs smoke checks against real services.'],['Production','6:00','One click promotes the exact same image to production.']],
       files:{ name:'shipyard', children:[
         { name:'actions', open:true, children:[{ name:'deploy', open:true, children:[
           {name:'action.yml',main:true,code:'name: shipyard-deploy\ndescription: Build, test and ship one service\ninputs:\n  service: { required: true }\n  environment: { default: staging }\nruns:\n  using: node20\n  main: dist/index.js'},
@@ -353,7 +374,7 @@ const CONTENT = {
       context:['Prompts were changing in production with no history.','Teams edited prompts in dashboards and chat threads. Nobody could say what changed between two releases, or why answers got worse.','I built a small CLI that treats prompts as files: versioned, diffable and tested before they ship.'],
       approach:[['Prompts as files','Plain Markdown in the repo, so Git history just works.'],['A diff that understands prompts','Shows changed instructions, tools and variables, not just lines.'],['Evals in one command','Run a smoke suite locally or in CI before tagging a version.']],
       results:[['2.1k','GitHub stars'],['30+','contributors'],['18k','monthly npm downloads']],
-      pipeline:[['Pull request','0:00'],['Lint & test','0:50'],['Smoke evals','2:10',1],['Release tag','—'],['npm publish','—']],
+      pipeline:[['Pull request','0:00','Prompt changes are Markdown diffs, reviewed like any other code.'],['Lint & test','0:50','Templates are checked for missing variables and broken tool references.'],['Smoke evals','2:10','A fast smoke suite runs every changed prompt against known good answers.'],['Release tag','—','A passing build gets a version tag with a note explaining the change.'],['npm publish','—','The CLI itself is published to npm automatically from the tag.']],
       files:{ name:'promptkit', children:[
         { name:'src', open:true, children:[{ name:'commands', open:true, children:[
           {name:'diff.ts',main:true,code:'export async function diff(a: string, b: string) {\n  const [left, right] = await Promise.all([load(a), load(b)]);\n  const changes = compare(left, right);\n  for (const c of changes) {\n    print(`${c.file}  +${c.added}  −${c.removed}`);\n  }\n  return changes.length === 0 ? 0 : 1;\n}'},
@@ -368,7 +389,7 @@ const CONTENT = {
       context:['Notes got lost whenever two devices edited offline.','The original app used last-write-wins sync. Edits made on a plane or in a dead zone quietly overwrote each other.','I rewrote the sync layer in Rust on top of CRDTs, so every edit merges, whatever order it arrives in.'],
       approach:[['Local first','Every note lives in SQLite on the device; the server is just another peer.'],['CRDT merges','Text edits merge character by character, with no conflict dialogs.'],['One core, two apps','The same Rust core runs in the iOS app and the web app.']],
       results:[['12k','weekly active users'],['0','lost notes since launch'],['40 ms','median sync time']],
-      pipeline:[['Pull request','0:00'],['cargo test','1:30'],['Sync fuzzing','5:00',1],['TestFlight','—'],['App Store','—']],
+      pipeline:[['Pull request','0:00','Changes to the sync core start as a PR with property-based tests.'],['cargo test','1:30','Unit and property tests check that every merge order gives the same result.'],['Sync fuzzing','5:00','Thousands of random offline edit histories are synced and compared.'],['TestFlight','—','A beta build goes to testers who use the app on flaky networks.'],['App Store','—','After a week with no sync issues, the release goes out to everyone.']],
       files:{ name:'fieldnotes', children:[
         { name:'core', open:true, children:[{ name:'src', open:true, children:[
           {name:'merge.rs',main:true,code:'pub fn merge(local: &mut Doc, remote: &Doc) -> Result<Changes> {\n    let missing = remote.ops_since(local.version());\n    for op in missing {\n        local.apply(op)?;\n    }\n    local.store.persist(local)?;\n    Ok(local.diff_from(remote.version()))\n}'},
@@ -462,6 +483,29 @@ const UI = {
     const card=BX(250,236,120,46,`background:${th.screen};border:1px solid ${th.line};border-radius:10px;box-shadow:0 6px 14px rgba(60,40,0,.12)`,TX(10,8,'2 edits merged',10,th.text)+TX(10,25,'CRDT · offline',8,th.acc,{mono:1}));
     return {W,H,html:`<div style="position:absolute;inset:0;background:${th.back};overflow:hidden">${BX(125,16,150,332,`background:${th.phone};border-radius:26px`,screen)}${card}</div>`,device:true}; }
 };
+
+/* Glass illustrations for the pipeline steps. They use currentColor, so they read as white glass
+   on the orange active card and as faint orange glass on hover. */
+function glassSVG(k, uid) { const id = uid + k, g = `url(#g${id})`, sg = `url(#s${id})`;
+  const defs = `<defs><linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".6"/><stop offset="1" stop-color="currentColor" stop-opacity=".06"/></linearGradient>
+    <linearGradient id="s${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".95"/><stop offset="1" stop-color="currentColor" stop-opacity=".15"/></linearGradient>
+    <filter id="b${id}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs>`;
+  const glow = `<circle cx="120" cy="120" r="46" fill="currentColor" opacity=".35" filter="url(#b${id})"/>`;
+  const shine = (x,y,w,h,r) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#fff" opacity=".35"/>`;
+  const art = [
+    `<path d="M62 64 V136" stroke="${g}" stroke-width="22" stroke-linecap="round"/><path d="M62 78 C62 104 142 84 142 108" fill="none" stroke="${g}" stroke-width="22" stroke-linecap="round"/>
+     <circle cx="62" cy="56" r="26" fill="${g}" stroke="${sg}" stroke-width="1.5"/><circle cx="62" cy="146" r="26" fill="${g}" stroke="${sg}" stroke-width="1.5"/><circle cx="142" cy="112" r="26" fill="${g}" stroke="${sg}" stroke-width="1.5"/>${shine(46,40,18,7,4)}${shine(126,96,18,7,4)}`,
+    `<rect x="36" y="44" width="128" height="128" rx="32" fill="${g}" stroke="${sg}" stroke-width="1.5" transform="rotate(-8 100 108)"/><rect x="58" y="30" width="110" height="110" rx="28" fill="${g}" stroke="${sg}" stroke-width="1.5"/>
+     <polyline points="84,86 104,106 142,66" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>${shine(72,42,40,8,4)}`,
+    `<circle cx="104" cy="104" r="74" fill="${g}" stroke="${sg}" stroke-width="1.5"/><circle cx="104" cy="104" r="50" fill="${g}" stroke="${sg}" stroke-width="1.5"/><circle cx="104" cy="104" r="22" fill="currentColor" opacity=".85"/>
+     <path d="M104 104 L160 58" stroke="currentColor" stroke-width="6" stroke-linecap="round" opacity=".9"/>${shine(62,44,46,10,5)}`,
+    [0,1,2].map(i => `<rect x="${44+i*10}" y="${118-i*36}" width="120" height="64" rx="18" fill="${g}" stroke="${sg}" stroke-width="1.5" transform="skewX(-12)"/>`).join('') + shine(70,52,42,8,4),
+    `<ellipse cx="104" cy="104" rx="88" ry="30" fill="none" stroke="${sg}" stroke-width="2" transform="rotate(-18 104 104)"/><circle cx="104" cy="104" r="62" fill="${g}" stroke="${sg}" stroke-width="1.5"/>
+     <path d="M48 96 Q104 120 160 92 M60 132 Q104 150 150 128" fill="none" stroke="currentColor" stroke-width="2" opacity=".45"/><circle cx="182" cy="76" r="12" fill="currentColor" opacity=".9"/>${shine(70,58,36,9,5)}`
+  ][k % 5];
+  return `<svg viewBox="0 0 220 220" width="100%" height="100%">${defs}${glow}${art}</svg>`;
+}
+
 const shot = p => { const th = TH[p.theme] || TH.tw; const u = (UI[p.slug] || UI.ledger)(th);
   return `<div class="fit" data-w="${u.W}" style="aspect-ratio:${u.W}/${u.H}"><div class="shot" style="width:${u.W}px;height:${u.H}px">${u.html}</div></div>`; };
 const isDevice = p => p.slug === 'fieldnotes';
@@ -561,7 +605,7 @@ const PAGES = {
   </div>`,
 
   case: (p) => { const i = C.projects.indexOf(p), nx = C.projects.slice(i+1).concat(C.projects.slice(0,i)).find(hasCase) || p;
-    const secs = [['context','Context'],['approach','Approach'],p.files&&['architecture','Architecture'],['results','Results'],['ship','Ship']].filter(Boolean);
+    const secs = [['context','Context'],['approach','Approach'],p.files&&['architecture','Architecture'],['results','Results']].filter(Boolean);
     return `<div class="view">
     <div class="cs-head wrap">
       <a class="mono mu" href="#work" style="min-height:24px">← All work</a>${mono('Case study — '+p.year)}
@@ -572,13 +616,17 @@ const PAGES = {
     <div class="wrap">${p.hero === 'trace' ? traceHTML(p) : `<div class="stage ${isDevice(p)?'dev':''}" style="background:${(TH[p.theme]||TH.tw).back}">${shot(p)}</div>`}</div>
     <nav class="sindex wrap mono" aria-label="Sections">${secs.map(([id,n],k) => `<a href="#case-${esc(p.slug)}" data-sec="${id}" class="${k?'':'on'}">${n}</a>`).join('')}</nav>
     <section class="s wrap ctx" id="context"><div>${mono('Context')}<h2>${esc(p.context[0])}</h2></div><div>${p.context.slice(1).map(t => `<p>${esc(t)}</p>`).join('')}</div></section>
-    <section class="s wrap band-w" id="approach">${mono('Approach')}<div class="cols" style="margin-top:48px">${p.approach.map(([t,b]) => `<div class="col" style="gap:14px"><h3 style="font-size:26px">${esc(t)}</h3><p>${esc(b)}</p></div>`).join('')}</div></section>
+    <section class="band-w appr" id="approach">
+      <div class="wrap s" style="padding-bottom:24px">${mono('Approach')}<div class="cols" style="margin-top:48px">${p.approach.map(([t,b]) => `<div class="col" style="gap:14px"><h3 style="font-size:26px">${esc(t)}</h3><p>${esc(b)}</p></div>`).join('')}</div></div>
+      <div class="pin" id="pin" style="--n:${p.pipeline.length}"><div class="pin-in wrap">
+        <div class="pin-top"><div>${mono('From pull request to production')}<h2 id="stTitle">${esc(p.pipeline[0][0])}</h2><p id="stDesc">${esc(p.pipeline[0][2])}</p></div><span class="mono mu" id="stCount">Step 1 of ${p.pipeline.length}</span></div>
+        <div class="steps">${p.pipeline.map(([n,t,d],k) => `<button class="step ${k?'':'on'}" data-i="${k}" type="button"><span class="mono t">${esc(t)}</span><span class="n">${esc(n)}</span><span class="d">${esc(d)}</span><span class="glass" aria-hidden="true">${glassSVG(k, p.slug)}</span></button>`).join('')}</div>
+        <div class="pin-bar" aria-hidden="true"><i id="stBar"></i></div>
+      </div></div>
+    </section>
     ${p.files ? `<section class="s wrap" id="architecture"><div class="shead"><div>${mono('Architecture')}<h2 class="t" style="margin-top:16px;font-size:44px">Explore the codebase</h2></div><span class="mu">Click a folder to open it, click a file to read it.</span></div>
       <div class="explorer"><div class="tree" id="tree" role="tree" aria-label="Project files"></div><div class="viewer"><div class="vt"><span id="vName">Select a file</span><span class="mu" id="vInfo"></span></div><div id="vBody" style="display:flex;flex:1"><div class="empty">Select a file to view its implementation.</div></div></div></div></section>` : ''}
     <section class="s results" id="results"><div class="wrap">${mono('Results','')}<div class="figs">${p.results.map(([n,t]) => `<div><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('')}</div></div></section>
-    <section class="s wrap" id="ship">${mono('Ship')}<h2 class="t" style="margin-top:16px;font-size:44px">From pull request to production</h2>
-      <div class="pipe">${p.pipeline.map(([n,t,h],k) => `${k?'<i></i>':''}<div class="${h?'hi':''}"><span class="mono" style="opacity:.6">${esc(t)}</span><span style="font-size:18px">${esc(n)}</span></div>`).join('')}</div>
-      <p class="mu" style="margin-top:40px">Every case study links to its repository and a live demo where one exists.</p></section>
     <a class="next wrap" href="#case-${esc(nx.slug)}"><div>${mono('Next project')}<b>${esc(nx.title)}</b></div>${ARR(64)}</a>
   </div>`; }
 };
@@ -710,8 +758,22 @@ function initScrollFx(page) { scrollFns = []; const bar = document.getElementByI
     scrollFns.push(y => { if (y > innerHeight * 1.2) return; h1.style.transform = `translateY(${y * .18}px)`; fld.style.transform = `translateY(${y * -.06}px) scale(${1 + y * .00012})`; }); }
   if (page === 'case') { const tr = app.querySelector('.trace');
     scrollFns.push(y => { const max = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`; });
+    const pin = document.getElementById('pin'); if (pin) initPin(pin);
     if (tr) scrollFns.push(y => { const r = tr.getBoundingClientRect(), p = Math.max(0, Math.min(1, 1 - r.top / innerHeight)); tr.style.transform = `scale(${.94 + p * .06})`; tr.style.borderRadius = (16 - p * 8) + 'px'; }); }
   onScroll(); }
+
+function initPin(pin) { const steps = [...pin.querySelectorAll('.step')], n = steps.length, p = C.projects.find(q => location.hash === '#case-' + q.slug);
+  const title = document.getElementById('stTitle'), desc = document.getElementById('stDesc'), count = document.getElementById('stCount'), bar = document.getElementById('stBar'), inner = pin.firstElementChild;
+  let cur = -1; const mobile = () => matchMedia('(max-width:860px)').matches;
+  const set = i => { if (i === cur) return; cur = i; steps.forEach((s, k) => s.classList.toggle('on', k === i));
+    const [nm, , d] = p.pipeline[i]; title.textContent = nm; desc.textContent = d; count.textContent = `Step ${i + 1} of ${n}`; bar.style.width = ((i + 1) / n * 100) + '%';
+    if (!RM) [title, desc].forEach(el => { el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); }); };
+  const range = () => pin.offsetHeight - inner.offsetHeight;
+  scrollFns.push(() => { if (mobile()) { const mid = innerHeight / 2; let best = 0, bd = 1e9; steps.forEach((s, k) => { const r = s.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = k; } }); set(best); return; }
+    const top = pin.getBoundingClientRect().top - 136, prog = Math.min(1, Math.max(0, -top / Math.max(1, range()))); set(Math.min(n - 1, Math.floor(prog * n))); });
+  steps.forEach((s, k) => s.addEventListener('click', () => { if (mobile()) { set(k); return; } const y = pin.getBoundingClientRect().top + scrollY - 136 + range() * ((k + .5) / n); scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' }); }));
+  set(0);
+}
 let ticking = false;
 function onScroll() { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; const y = scrollY; scrollFns.forEach(f => f(y)); }); }
 addEventListener('scroll', onScroll, { passive: true });

@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineer portfolio template</title>
+<meta name="claude:search" content="A minimal light greyscale portfolio with an orange accent website template for a software engineer, with home, work, case study, about, writing and contact pages. Visitors browse projects in a hover list with previews, open case studies with a clickable code explorer, and copy an email or send a message. It looks like a quiet light developer site with orange highlights with large light type and a cursor-reactive dot field.">
+<meta name="description" content="Software engineer portfolio — systems, evals and developer tools.">
+<!--
+  PORTFOLIO TEMPLATE — HOW TO EDIT
+  1. All names, projects, case studies and posts live in the CONTENT object at the top of the <script> at the bottom of this file.
+  2. Replace the sample person "Alex Rivera" and every sample project with your own real work.
+  3. Pages are routed with #hash links (#work, #about, #writing, #contact, #case-<slug>), so this one file can be hosted anywhere (GitHub Pages, Vercel, Netlify).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#f7f7f7;--card:#ffffff;--ink:#0a0a0a;--ink2:#262626;--mu:#737373;--ln:#e5e5e5;--inv:#0a0a0a;--invt:#f7f7f7;--or:#ea580c;--m:clamp(16px,2.8vw,40px)}
+/* Light theme only. Accent colour: --or */
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.04em;text-transform:uppercase;line-height:1.4}
+.mu{color:var(--mu)}.wrap{padding-inline:var(--m)}
+.big{font-weight:300;letter-spacing:-.045em;line-height:.9;margin:0}
+h2.t{font-weight:300;font-size:clamp(36px,4.2vw,56px);letter-spacing:-.04em;line-height:1;margin:0}
+.rule{border-top:1px solid var(--ln)}.rule-ink{border-top:1px solid var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border-radius:100px;border:1px solid var(--ln)}
+.btn.solid{background:var(--or);color:#fff;border-color:var(--or)}
+.btn.solid:hover{background:#c2410c;border-color:#c2410c}
+.btn:hover{border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:4px}
+.chip{display:inline-block;padding:4px 10px;border:1px solid var(--ln);border-radius:100px;font:400 12px/1.4 "Geist Mono",monospace;color:var(--ink2)}
+.view{animation:in .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.skip{position:absolute;left:-999px;top:8px;background:var(--inv);color:var(--invt);padding:10px 14px;z-index:99}.skip:focus{left:8px}
+header.nav{position:sticky;top:0;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.brand{display:flex;gap:12px;align-items:baseline}.brand b{font-weight:500;font-size:15px}
+.links{display:flex;gap:32px}.links a{color:var(--mu);transition:color .2s}.links a:hover,.links a[aria-current=page]{color:var(--ink)}.links a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:2px;text-underline-offset:8px}
+.status{display:flex;gap:20px;justify-content:flex-end;align-items:center}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--or);margin-right:8px;animation:pulse 2.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.menu-btn{display:none;align-items:center;gap:8px;min-height:44px;justify-self:end}
+.menu-btn i{display:grid;gap:4px}.menu-btn i::before,.menu-btn i::after{content:"";width:16px;height:1.5px;background:var(--ink)}
+#menu{position:fixed;inset:0;z-index:60;background:#0a0a0a;color:#f7f7f7;padding:0 var(--m) 32px;display:flex;flex-direction:column;transform:translateY(-100%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+#menu.open{transform:none}#menu .top{display:flex;justify-content:space-between;align-items:center;height:72px}
+#menu nav{margin-top:48px}#menu nav a{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #262626;padding:14px 0;font-size:48px;font-weight:300;letter-spacing:-.04em}
+#menu .foot{margin-top:auto;display:grid;gap:8px}#menu .foot>span:first-child{color:var(--or)}
+@media(max-width:860px){.links,.status{display:none}.menu-btn{display:inline-flex}header.nav{grid-template-columns:1fr auto}.brand .mono{display:none}}
+</style>
+<a class="skip" href="#app">Skip to content</a>
+<header class="nav wrap">
+  <a class="brand" href="#home"><b data-k="name">Alex Rivera</b><span class="mono mu" data-k="role">Software engineer</span></a>
+  <nav class="links mono" aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav>
+  <div class="status mono"><span><span class="dot"></span><span data-k="status">Open to roles</span></span><span class="mu clock">—</span></div>
+  <button class="menu-btn mono" id="openMenu" aria-expanded="false" aria-controls="menu">Menu <i></i></button>
+</header>
+<div id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="top"><b style="font-weight:500" data-k="name">Alex Rivera</b><button class="mono" id="closeMenu" style="min-height:44px">Close</button></div>
+  <nav><a href="#work">Work <span>↗</span></a><a href="#about">About <span>↗</span></a><a href="#writing">Writing <span>↗</span></a><a href="#contact">Contact <span>↗</span></a></nav>
+  <div class="foot mono"><span>● <span data-k="status">Open to roles</span></span><span style="color:#a3a3a3" class="clock">—</span></div>
+</div>
+
+<main id="app" tabindex="-1"></main>
+
+<style>
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding-top:88px}
+.hero h1{font-size:clamp(88px,14.4vw,208px);margin:24px 0 40px -.04em}
+.hero p.lead{font-size:19px;line-height:1.45;color:var(--ink2);max-width:520px;margin:0 0 32px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.field{position:relative;min-height:420px}.field canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.field .mono{position:absolute;left:0;bottom:-28px}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:72px;padding-top:20px;border-top:1px solid var(--ln)}
+.meta div{display:grid;gap:6px}.meta span:last-child{font-size:15px}
+section.s{padding-block:clamp(72px,9vw,120px)}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:40px}
+.shead sup{font:400 12px "Geist Mono",monospace;color:var(--mu);margin-left:12px;vertical-align:top}
+.more{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+/* project list */
+.plist{position:relative}
+.prow{display:grid;grid-template-columns:120px minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) 24px;gap:24px;align-items:center;padding:32px 0;border-top:1px solid var(--ln);transition:opacity .3s}
+.prow h3{margin:0;font-weight:400;font-size:clamp(22px,2.3vw,32px);letter-spacing:-.03em;line-height:1.1}
+.prow .sum{color:var(--mu);font-size:15px}.prow .stack{display:flex;flex-wrap:wrap;gap:6px}
+.prow .arr{transition:transform .3s,color .3s}.prow:hover .arr{transform:translate(3px,-3px);color:var(--or)}
+.plist:hover .prow{opacity:.35}.plist:hover .prow:hover{opacity:1}
+.preview{position:fixed;left:0;top:0;z-index:30;width:340px;height:230px;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.9) rotate(-2deg);transition:opacity .25s,transform .25s;border-radius:6px;background:#0a0a0a;color:#a3a3a3;padding:14px 16px;box-shadow:0 20px 40px rgba(0,0,0,.18);font:400 10px/1 "Geist Mono",monospace}
+.preview.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-2deg)}
+.preview .ph{display:flex;justify-content:space-between;margin-bottom:22px}.preview .ph b{color:#f7f7f7;font-weight:400}
+.preview .r{display:grid;grid-template-columns:90px 1fr;align-items:center;height:24px}.preview .bar{height:8px;border-radius:1px;background:#525252}.preview .bar.hi{background:var(--or)}
+@media(hover:none),(max-width:860px){.preview{display:none}.plist:hover .prow{opacity:1}}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:40px}.field{min-height:220px;order:2}.meta{grid-template-columns:1fr 1fr}.prow{grid-template-columns:1fr auto;gap:6px 16px;padding:20px 0}.prow .yr{order:2;text-align:right}.prow h3{order:1}.prow .sum{order:3;grid-column:1/-1}.prow .stack,.prow .arr{display:none}}
+/* cards & cols */
+.band-w{background:var(--card)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.col{border-top:1px solid var(--ink);padding-top:28px;display:grid;gap:14px;align-content:start}
+.col h3{margin:0;font-weight:400;font-size:24px;letter-spacing:-.02em;line-height:1.2}.col p{margin:0;color:var(--mu)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:80px}
+.xrow{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:24px;align-items:center;padding:22px 0;border-top:1px solid var(--ln)}.xrow b{font-weight:400;font-size:18px}
+.tool{display:grid;gap:10px;margin-top:24px}.tool div{display:flex;flex-wrap:wrap;gap:6px}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.post{display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:240px;padding:24px;background:var(--card);border:1px solid var(--ln);border-radius:4px;transition:border-color .2s,transform .3s}
+.post:hover{border-color:var(--or);transform:translateY(-3px)}.post h3{margin:0;font-weight:400;font-size:24px;letter-spacing:-.02em;line-height:1.25}
+.post .f{display:flex;justify-content:space-between}
+@media(max-width:860px){.cols,.posts{grid-template-columns:1fr}.two{grid-template-columns:1fr;gap:56px}.xrow{grid-template-columns:1fr auto}.xrow .yr{grid-column:1/-1}}
+</style>
+
+<style>
+/* footer */
+footer{background:#0a0a0a;color:#f7f7f7;padding:120px var(--m) 32px}
+footer h2{font-weight:300;font-size:clamp(44px,6.7vw,96px);letter-spacing:-.04em;line-height:1;margin:28px 0 96px}
+.frow{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.email{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.email a{font-size:clamp(28px,2.8vw,40px);letter-spacing:-.03em}
+.copy{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--or);border-radius:100px}.copy:hover{background:var(--or);color:#fff}
+.copy.light{border-color:var(--ln)}
+.fcols{display:flex;gap:80px}.fcols div{display:grid;gap:10px;align-content:start}.fcols .mono{color:#a3a3a3}
+.base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:96px;padding-top:24px;border-top:1px solid #262626;color:#a3a3a3}
+@media(max-width:600px){.fcols{gap:40px}footer{padding-top:72px}footer h2{margin-bottom:48px}}
+/* page headers */
+.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-top:64px;padding-bottom:40px}
+.phead h1{font-size:clamp(80px,12.2vw,176px)}.phead p{max-width:420px;color:var(--ink2);font-size:17px;margin:0}
+.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:24px}
+.fbtn{min-height:40px;padding:0 16px;border:1px solid var(--ln);border-radius:100px}.fbtn[aria-pressed=true]{background:var(--or);color:#fff;border-color:var(--or)}
+.vtog{margin-left:auto;display:flex;gap:16px}.vtog button{min-height:40px;color:var(--mu)}.vtog button[aria-pressed=true]{color:var(--or)}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.pcard{display:grid;gap:14px;padding:20px;background:var(--card);border:1px solid var(--ln);border-radius:4px;transition:border-color .2s}.pcard:hover{border-color:var(--or)}
+.pcard .thumb{aspect-ratio:16/10;border-radius:3px;background:#0a0a0a;padding:12px}.pcard h3{margin:0;font-weight:400;font-size:22px;letter-spacing:-.02em}
+@media(max-width:860px){.pgrid{grid-template-columns:1fr}}
+.tbl{width:100%;border-collapse:collapse}.tbl th{text-align:left;font-weight:400;padding:0 24px 12px 0}.tbl td{padding:18px 24px 18px 0;border-top:1px solid var(--ln);font-size:17px}.tbl td.mono{font-size:12px}
+@media(max-width:600px){.tbl thead{display:none}.tbl tr{display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--ln);padding:12px 0}.tbl td{border:0;padding:2px 0}.tbl td:nth-child(3){display:none}}
+</style>
+
+<style>
+/* case study */
+.cs-head{padding-top:64px;padding-bottom:56px;display:grid;gap:28px}
+.cs-head h1{font-size:clamp(80px,12.2vw,176px)}.cs-head .sub{font-size:clamp(22px,2vw,28px);font-weight:300;letter-spacing:-.02em;line-height:1.25;color:var(--ink2);max-width:820px;margin:0}
+.cs-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-top:24px;border-top:1px solid var(--ln)}.cs-meta div{display:grid;gap:6px}
+.stackrow{display:flex;flex-wrap:wrap;gap:6px}
+.trace{background:#0a0a0a;color:#a3a3a3;border-radius:8px;overflow:hidden;font:400 12px/1 "Geist Mono",monospace}
+.trace .tb{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 24px;border-bottom:1px solid #262626}
+.trace .tags{display:flex;gap:8px;flex-wrap:wrap}.trace .tags span{border:1px solid #404040;border-radius:100px;padding:4px 10px;color:#f7f7f7;font-size:11px}
+.trace .body{position:relative;padding:20px 24px 28px}
+.trace .tr{display:grid;grid-template-columns:minmax(120px,260px) 1fr;align-items:center;height:42px}
+.trace .lane{position:relative;height:10px}.trace .b{position:absolute;top:0;height:10px;border-radius:2px;background:#525252;transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+.trace .b.hi{background:var(--or)}.trace .b.ev{background:#a3a3a3}.trace .tr.hi span{color:#f7f7f7}
+@keyframes grow{from{transform:scaleX(0)}}
+.sindex{position:sticky;top:72px;z-index:20;display:flex;gap:32px;overflow-x:auto;padding-block:18px;background:var(--bg);border-bottom:1px solid var(--ln)}
+.sindex a{flex:none;color:var(--mu);min-height:24px}.sindex a.on{color:var(--or)}
+.ctx{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:80px}
+.ctx h2{font-weight:300;font-size:clamp(32px,3.2vw,44px);letter-spacing:-.03em;line-height:1.08;margin:20px 0 0}.ctx p{font-size:18px;line-height:1.55;color:var(--ink2);margin:0 0 20px}
+.explorer{display:grid;grid-template-columns:340px minmax(0,1fr);min-height:520px;border:1px solid var(--ln);border-radius:8px;overflow:hidden;background:var(--card)}
+.tree{background:var(--bg);border-right:1px solid var(--ln);padding:20px 16px;font:400 13px/1 "Geist Mono",monospace}
+.tree ul{list-style:none;margin:0;padding:0}.tree ul ul{padding-left:20px}
+.tree button{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:0 10px;border-radius:4px;text-align:left;color:var(--ink2)}
+.tree button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.tree button.sel{background:var(--or);color:#fff}
+.tree svg{flex:none}
+.viewer{display:flex;flex-direction:column;min-width:0}
+.vt{display:flex;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--ln);font:400 12px "Geist Mono",monospace}
+pre.code{margin:0;padding:20px;overflow-x:auto;font:400 13px/1.75 "Geist Mono",monospace;color:var(--ink2);counter-reset:l}
+pre.code span{display:block;counter-increment:l}pre.code span::before{content:counter(l);display:inline-block;width:2.2em;margin-right:16px;color:#a3a3a3;text-align:right}
+pre.code .k{color:var(--ink);font-weight:500}
+.empty{margin:auto;color:var(--mu);font:400 13px "Geist Mono",monospace;padding:40px;text-align:center}
+@media(max-width:860px){.explorer{grid-template-columns:1fr}.tree{border-right:0;border-bottom:1px solid var(--ln)}.ctx,.cs-meta{grid-template-columns:1fr;gap:24px}}
+.results{background:#0a0a0a;color:#f7f7f7}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
+.figs div{border-top:1px solid #404040;padding-top:24px}.figs div:nth-child(2) b{color:var(--or)}.figs b{display:block;font-weight:300;font-size:clamp(64px,8.3vw,120px);letter-spacing:-.06em;line-height:1}.figs span{color:#a3a3a3}
+.pipe{display:flex;align-items:center;margin-top:40px}
+.pipe div{flex:1;display:grid;gap:8px;padding:20px;border:1px solid var(--ln);border-radius:6px;background:var(--card)}.pipe div.hi{background:var(--or);color:#fff;border-color:var(--or)}
+.pipe i{flex:none;width:32px;height:1px;background:var(--ink)}
+@media(max-width:860px){.figs{grid-template-columns:1fr}.pipe{flex-direction:column;align-items:stretch}.pipe i{width:1px;height:20px;margin-left:24px}}
+.next{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-block:64px;border-top:1px solid var(--ln)}
+.next b{display:block;font-weight:300;font-size:clamp(56px,6.7vw,96px);letter-spacing:-.04em;line-height:1;margin-top:12px}
+.next svg{color:var(--or);transition:transform .3s}.next:hover svg{transform:translate(6px,-6px)}
+/* about */
+.ab{display:grid;grid-template-columns:520px minmax(0,1fr);gap:80px;padding-top:64px;padding-bottom:96px}
+.portrait{aspect-ratio:520/660;background:var(--ln);border-radius:4px;position:relative;overflow:hidden}.portrait canvas{width:100%;height:100%;display:block}.portrait .mono{position:absolute;left:20px;bottom:20px}
+.ab h1{font-weight:300;font-size:clamp(40px,3.9vw,56px);letter-spacing:-.04em;line-height:1.04;margin:20px 0 28px;max-width:700px}
+.ab p{font-size:18px;color:var(--ink2);max-width:640px;margin:0 0 20px}
+.now{border-top:1px solid var(--ln);padding-top:24px;max-width:640px;display:grid;gap:10px;margin:28px 0}
+.xp{display:grid;grid-template-columns:200px 420px minmax(0,1fr);gap:24px;padding:28px 0;border-top:1px solid var(--ln)}
+.xp ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:var(--ink2)}.xp li::before{content:"—  "}
+@media(max-width:1000px){.ab{grid-template-columns:1fr}.portrait{max-width:420px}.xp{grid-template-columns:1fr;gap:8px}}
+/* writing & contact */
+.wrow{display:grid;grid-template-columns:160px minmax(0,1fr) auto;gap:24px;padding:36px 0;border-top:1px solid var(--ln);transition:background .2s}
+.wrow:hover{background:var(--card)}.wrow h3{margin:0 0 10px;font-weight:400;font-size:clamp(22px,2.1vw,30px);letter-spacing:-.03em;line-height:1.15;max-width:720px}.wrow p{margin:0;color:var(--mu);max-width:640px}
+@media(max-width:700px){.wrow{grid-template-columns:1fr}}
+.cgrid{display:grid;grid-template-columns:560px minmax(0,1fr);gap:80px;padding-bottom:120px}
+.crow{border-top:1px solid var(--ln);padding:20px 0;display:grid;gap:8px;font-size:18px}.crow:first-child{border-color:var(--ink);padding-top:24px}
+form.msg{display:grid;gap:20px;padding:32px;background:var(--card);border:1px solid var(--ln);border-radius:8px;align-content:start}
+form.msg label{display:grid;gap:8px}
+form.msg input,form.msg textarea{font:400 16px Geist,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:14px 16px;width:100%}
+form.msg textarea{min-height:160px;resize:vertical}form.msg input:focus,form.msg textarea:focus{outline:none;border-color:var(--or)}
+.send{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+@media(max-width:1000px){.cgrid{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;bottom:24px;z-index:80;transform:translate(-50%,20px);opacity:0;background:var(--or);color:#fff;padding:12px 18px;border-radius:100px;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+
+<div class="preview" id="preview" aria-hidden="true"></div>
+<div class="toast mono" id="toast" role="status"></div>
+
+<footer id="footer">
+  <span class="mono" style="color:var(--or)">Say hello</span>
+  <h2>Have a hard problem?<br>Let’s talk it through.</h2>
+  <div class="frow">
+    <div class="email"><a class="em" href="#contact">alex@rivera.dev</a><button class="copy mono" data-copy>Copy</button></div>
+    <div class="fcols">
+      <div><span class="mono">Elsewhere</span><a class="gh" href="https://github.com/" target="_blank" rel="noopener">GitHub</a><a class="li" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a><a class="cv" href="#about">Résumé (PDF)</a></div>
+      <div><span class="mono">Based in</span><span data-k="city">Karachi, PK</span><span data-k="coords">24° 51′ N, 67° 00′ E</span></div>
+    </div>
+  </div>
+  <div class="base mono"><span>© <span class="yr"></span> <span data-k="name">Alex Rivera</span></span><span>Next.js · Tailwind · Vercel</span><a href="#top" id="toTop">Back to top ↑</a></div>
+</footer>
+
+<script>
+{
+/* =====================================================================
+   CONTENT — edit everything here. All values below are SAMPLE content.
+   ===================================================================== */
+const CONTENT = {
+  name: 'Alex Rivera',
+  role: 'Software engineer',
+  city: 'Karachi, PK',
+  coords: '24° 51′ N, 67° 00′ E',
+  timeZone: 'Asia/Karachi',
+  tzLabel: 'KHI',
+  status: 'Open to roles',
+  email: 'alex@rivera.dev',
+  github: 'https://github.com/',
+  linkedin: 'https://www.linkedin.com/',
+  resume: '#about',
+  intro: 'I design and build reliable backend systems and developer tools. Right now: making LLM-powered products fast, observable and safe to ship.',
+  meta: [['Currently','Senior engineer, Northwind AI'],['Focus','Distributed systems, LLM tooling'],['Experience','7 years, 4 companies']],
+  principles: [
+    ['Measure','Measure before I optimise','Every change starts with a trace or a number, so I know what “faster” means before I touch code.'],
+    ['Simplify','Boring tech, sharp edges','I reach for proven tools and spend the novelty budget where users actually feel it.'],
+    ['Write','Write it down','Design docs, runbooks and post-mortems — so the next engineer moves faster than I did.']
+  ],
+  experience: [
+    ['2024 — Now','Senior Software Engineer','Northwind AI',['Built Tracewise: tracing and evals for every model release','Cut user-facing regressions by 72% with eval-gated CI','Mentor two engineers; run the reliability guild']],
+    ['2021 — 2024','Software Engineer','Paylane',['Led the move from a payments monolith to event streams','Owned on-call tooling and incident reviews']],
+    ['2019 — 2021','Backend Engineer','Studio Kilo',['Shipped APIs for six client products','Introduced load testing and SLOs']]
+  ],
+  toolbox: [['Languages',['Go','TypeScript','Python','Rust']],['Systems',['Kafka','Postgres','Redis','ClickHouse']],['AI',['Evals','RAG','Tool use','Tracing']],['Ops',['AWS','Kubernetes','Terraform','Actions']]],
+  about: {
+    headline: 'I like problems where reliability and research meet.',
+    body: ['I’m a software engineer with seven years of backend and infrastructure work, most recently building the evaluation and tracing stack behind an LLM support product.','I care about systems that fail loudly in staging and quietly in production, about clear writing, and about tools that make other engineers faster. Outside work I run, read too much about distributed databases, and maintain two small open source projects.'],
+    now: ['Leading evals & tracing at Northwind AI','Writing about LLM regression testing','Learning more about interpretability research'],
+    extra: [['Education','BSc Computer Science','Graduated 2019'],['Open source','Promptkit, pgwatch-lite','2.4k stars combined'],['Speaking','Tracing agents in production','Two conference talks']]
+  },
+  projects: [
+    { slug:'tracewise', year:'2026', title:'Tracewise', tagline:'LLM evals & tracing', type:'AI', summary:'Evals and traces for 40M model calls a month.', stack:['Python','ClickHouse','React','FastAPI','OpenTelemetry'],
+      sub:'Evals and tracing for a product team shipping LLM features every week.', role:'Tech lead, backend', team:'4 engineers, 1 designer', time:'Jan — Aug 2026', repo:'https://github.com/', live:'',
+      context:['Model updates kept breaking things nobody had tested.','The support assistant was rebuilt on a new model every few weeks. Each upgrade fixed some answers and quietly broke others, and the team only found out from customer tickets.','My goal: make every model or prompt change measurable before it ships, without slowing a team that deploys daily.'],
+      approach:[['Trace everything','Instrumented every model call, tool call and retrieval with OpenTelemetry spans.'],['Turn traces into evals','Any bad trace becomes a test case with one click, so the suite grows from real failures.'],['Gate releases on evals','CI runs the suite on every PR and blocks a merge when scores regress.']],
+      results:[['40M','model calls traced every month'],['−72%','regressions reaching users'],['6 min','from pull request to eval report']],
+      pipeline:[['Pull request','0:00'],['Lint & test','1:40'],['Eval suite','4:10',1],['Canary 5%','5:30'],['Production','6:00']],
+      trace:[['request',0,1],['retrieve.docs',.03,.2,1],['vector.search',.05,.08,2],['llm.generate',.25,.54,1,'hi'],['tool.search_orders',.32,.16,2],['tool.refund_policy',.5,.1,2],['eval.groundedness',.8,.11,1,'ev'],['eval.tone',.82,.08,1,'ev'],['respond',.93,.06,1]],
+      files:{ name:'tracewise', children:[
+        { name:'api', children:[{name:'routes.py',code:'from fastapi import APIRouter\nfrom .traces import list_traces\n\nrouter = APIRouter(prefix="/v1")\n\n@router.get("/traces")\ndef traces(limit: int = 50):\n    return list_traces(limit=limit)'}]},
+        { name:'evals', open:true, children:[
+          {name:'runner.py',code:'from tracewise import Dataset, Report, score\n\ndef run_suite(model: str, suite: str) -> Report:\n    cases = Dataset.load(suite)\n    results = [score(model, case) for case in cases]\n    report = Report.from_results(results)\n    if report.regressions:\n        raise ReleaseBlocked(report.summary())\n    return report'},
+          {name:'datasets.py',code:'class Dataset:\n    @classmethod\n    def load(cls, name: str) -> list[Case]:\n        rows = store.query("select * from cases where suite = %s", name)\n        return [Case(**r) for r in rows]'},
+          {name:'scorers', children:[{name:'groundedness.py',code:'def groundedness(answer: str, sources: list[str]) -> float:\n    claims = split_claims(answer)\n    supported = [c for c in claims if any(entails(s, c) for s in sources)]\n    return len(supported) / max(len(claims), 1)'}]}
+        ]},
+        { name:'ingest', children:[{name:'collector.go',code:'func (c *Collector) Handle(span Span) error {\n\tif err := span.Validate(); err != nil {\n\t\treturn err\n\t}\n\treturn c.batch.Add(span)\n}'}]},
+        { name:'infra', children:[{name:'ci.yml',code:'name: evals\non: [pull_request]\njobs:\n  suite:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: make eval SUITE=support'}]},
+        { name:'README.md', code:'# Tracewise\n\nTracing and evals for LLM features.\nRun `make dev` to start the stack locally.'}
+      ]}
+    },
+    { slug:'ledger', year:'2025', title:'Ledger', tagline:'event-sourced payments core', type:'Infrastructure', summary:'Moved a monolith to streams; p99 down 61%.', stack:['Go','Kafka','Postgres'],
+      sub:'Splitting a payments monolith into event streams without a single missed transaction.', role:'Lead engineer', team:'6 engineers', time:'2024 — 2025', repo:'', live:'',
+      context:['One database, every team, all the incidents.','Payments, payouts and reporting shared one Postgres schema. Every release was a coordination exercise and peak traffic made the p99 unpredictable.','I proposed an event-sourced core so each team could own its reads while one log stayed the source of truth.'],
+      approach:[['Strangle, don’t rewrite','Moved one flow at a time behind the existing API.'],['Make every write idempotent','Keys on every command so retries are always safe.'],['Prove it with replays','Replayed a year of production events against the new core before cut-over.']],
+      results:[['−61%','p99 latency at peak'],['0','lost transactions during migration'],['3×','faster weekly release cadence']],
+      pipeline:[['Pull request','0:00'],['Unit & contract','2:10'],['Replay test','7:30',1],['Shadow traffic','—'],['Production','—']],
+      trace:[['POST /payments',0,1],['idempotency.check',.02,.06,1],['ledger.append',.1,.3,1,'hi'],['kafka.publish',.42,.2,1],['projection.update',.65,.25,2,'ev'],['respond',.92,.08,1]]
+    },
+    { slug:'relay', year:'2025', title:'Relay', tagline:'rate-limited API gateway', type:'Infrastructure', summary:'Fair queuing for 3k tenants on one cluster.', stack:['Go','Redis','Envoy'] },
+    { slug:'shipyard', year:'2024', title:'Shipyard', tagline:'internal deploy pipeline', type:'Infrastructure', summary:'Deploys went from 38 minutes to 6.', stack:['TypeScript','Actions','AWS'] },
+    { slug:'promptkit', year:'2024', title:'Promptkit', tagline:'prompt versioning CLI', type:'AI', summary:'Open source, 2.1k GitHub stars.', stack:['TypeScript','Node'] },
+    { slug:'fieldnotes', year:'2023', title:'Fieldnotes', tagline:'offline-first notes', type:'Product', summary:'CRDT sync engine for 12k weekly users.', stack:['Rust','SQLite','Swift'] }
+  ],
+  archive: [['2025','Talk: tracing agents in production','Conference talk','Slides ↗','#'],['2024','pgwatch-lite','Open source','GitHub ↗','#'],['2023','Load-test harness for gRPC','Internal tool','Write-up ↗','#'],['2022','Hackathon: voice notes to tasks','Prototype','Demo ↗','#']],
+  posts: [
+    ['Mar 2026','Evals are tests for vibes: building an LLM regression suite','How we turned bad traces into a growing test suite, and what we learned about scoring.','9 min','#writing'],
+    ['Nov 2025','What “61% faster” actually cost us','The latency win, the on-call pain, and the migration plan I’d write differently today.','7 min','#writing'],
+    ['Jun 2025','Writing design docs that people actually read','A one-page template, and why the “alternatives” section matters most.','5 min','#writing'],
+    ['Jan 2025','A small guide to idempotent payment APIs','Keys, retries and the three failure modes we hit in production.','11 min','#writing'],
+    ['Aug 2024','Notes from running a reliability guild','Six months of incident reviews, distilled into four habits.','6 min','#writing']
+  ],
+  availability: 'Open to full-time roles from March 2027',
+  responseTime: 'Usually within two working days'
+};
+
+/* ============================ helpers ============================ */
+const C = CONTENT, app = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ARR = (s=16) => `<svg width="${s}" height="${s}" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/></svg>`;
+const FOLDER = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.5 3.5H6L7.5 5H14.5V12.5H1.5V3.5Z" stroke="currentColor" stroke-width="1.2"/></svg>';
+const FILE = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 1.5H9.5L12.5 4.5V14.5H3.5V1.5Z" stroke="currentColor" stroke-width="1.2"/><path d="M9.5 1.5V4.5H12.5" stroke="currentColor" stroke-width="1.2"/></svg>';
+const chips = a => (a||[]).map(s => `<span class="chip">${esc(s)}</span>`).join('');
+const mono = (s, cls='mu') => `<span class="mono ${cls}">${esc(s)}</span>`;
+const hasCase = p => !!p.context;
+const href = p => hasCase(p) ? `#case-${p.slug}` : (p.repo || '#work');
+const toast = (msg) => { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 1800); };
+
+document.querySelectorAll('[data-k]').forEach(el => { if (C[el.dataset.k]) el.textContent = C[el.dataset.k]; });
+document.querySelectorAll('.em').forEach(a => { a.textContent = C.email; a.href = 'mailto:' + C.email; });
+document.querySelector('.gh').href = C.github; document.querySelector('.li').href = C.linkedin; document.querySelector('.cv').href = C.resume;
+document.querySelector('.yr').textContent = new Date().getFullYear();
+document.title = C.name + ' — ' + C.role;
+
+const projRow = p => `<a class="prow" href="${esc(href(p))}" data-slug="${esc(p.slug)}"><span class="mono mu yr">${esc(p.year)}</span><h3>${esc(p.title)} — ${esc(p.tagline)}</h3><span class="sum">${esc(p.summary)}</span><span class="stack">${chips(p.stack.slice(0,3))}</span><span class="arr">${ARR(20)}</span></a>`;
+const traceHTML = (p, full) => { const rows = p.trace || [['request',0,1]]; return `<div class="trace"><div class="tb"><span>${esc(p.slug)} / traces / req_8f2a</span><span class="tags"><span>model: v14</span><span>eval: pass 0.93</span><span>1.42s</span></span></div><div class="body">${rows.map(([n,s,l,d,c]) => `<div class="tr ${c==='hi'?'hi':''}"><span style="padding-left:${(d||0)*16}px">${esc(n)}</span><div class="lane"><i class="b ${c||''}" style="left:${s*100}%;width:${Math.max(l*100,1)}%;animation-delay:${s*.6}s"></i></div></div>`).join('')}</div></div>`; };
+const previewHTML = p => { const rows = (p.trace || [['request',0,1],['work',.1,.6,1,'hi'],['respond',.8,.2,1]]).slice(0,6); return `<div class="ph"><span>trace · ${esc(p.slug)}</span><b>${esc(p.year)}</b></div>${rows.map(([n,s,l,,c]) => `<div class="r"><span>${esc(n)}</span><div style="position:relative;height:8px"><i class="bar ${c==='hi'?'hi':''}" style="position:absolute;left:${s*100}%;width:${Math.max(l*100,3)}%"></i></div></div>`).join('')}`; };
+
+/* ============================ pages ============================ */
+const PAGES = {
+  home: () => `
+  <div class="view">
+    <section class="hero wrap">
+      <div>
+        ${mono(C.role + ' — ' + C.city)}
+        <h1 class="big">${esc(C.name).replace(' ', '<br>')}</h1>
+        <p class="lead">${esc(C.intro)}</p>
+        <div class="ctas"><a class="btn solid mono" href="#work">View selected work ${ARR(14)}</a><a class="btn mono" href="${esc(C.resume)}">Résumé (PDF)</a></div>
+      </div>
+      <div class="field"><canvas id="dots" aria-hidden="true"></canvas>${mono('Interactive — move across the field')}</div>
+    </section>
+    <div class="wrap"><div class="meta">${C.meta.map(([k,v]) => `<div>${mono(k)}<span>${esc(v)}</span></div>`).join('')}<div>${mono('Local time')}<span class="clock2">—</span></div></div></div>
+    <section class="s wrap">
+      <div class="shead"><h2 class="t">Selected work<sup>(${String(Math.min(4,C.projects.length)).padStart(2,'0')})</sup></h2><a class="more mono" href="#work">All projects ${ARR(14)}</a></div>
+      <div class="plist">${C.projects.slice(0,4).map(projRow).join('')}</div>
+    </section>
+    <section class="s wrap band-w">
+      <div class="shead"><h2 class="t">How I work</h2><span class="mu">Three habits that show up in every project.</span></div>
+      <div class="cols">${C.principles.map(([k,t,b]) => `<div class="col">${mono(k)}<h3>${esc(t)}</h3><p>${esc(b)}</p></div>`).join('')}</div>
+    </section>
+    <section class="s wrap two">
+      <div><h2 class="t" style="margin-bottom:40px">Experience</h2>${C.experience.map(([y,r,c]) => `<div class="xrow"><span class="mono mu yr">${esc(y)}</span><b>${esc(r)}</b><span class="mu">${esc(c)}</span></div>`).join('')}</div>
+      <div><h2 class="t">Toolbox</h2>${C.toolbox.map(([g,i]) => `<div class="tool">${mono(g)}<div>${chips(i)}</div></div>`).join('')}</div>
+    </section>
+    <section class="s wrap" style="padding-top:40px">
+      <div class="shead"><h2 class="t">Writing</h2><a class="more mono" href="#writing">All notes ${ARR(14)}</a></div>
+      <div class="posts">${C.posts.slice(0,3).map(([d,t,,m,h]) => `<a class="post" href="${esc(h)}">${mono(d)}<h3>${esc(t)}</h3><span class="f">${mono(m+' read')}${ARR(14)}</span></a>`).join('')}</div>
+    </section>
+  </div>`,
+
+  work: () => {
+    const types = ['All', ...new Set(C.projects.map(p => p.type))];
+    return `<div class="view">
+    <div class="phead wrap"><h1 class="big">Work<sup class="mono mu" style="font-size:14px;margin-left:12px;vertical-align:top">(${String(C.projects.length).padStart(2,'0')})</sup></h1><p>Systems, tools and products I’ve built or led. Projects with a case study open it; the rest link to the code.</p></div>
+    <div class="filters wrap mono" role="group" aria-label="Filter projects">${types.map((t,i) => `<button class="fbtn mono" aria-pressed="${i===0}" data-f="${esc(t)}">${esc(t)} (${t==='All'?C.projects.length:C.projects.filter(p=>p.type===t).length})</button>`).join('')}
+      <div class="vtog"><button class="mono" aria-pressed="true" data-v="list">List</button><button class="mono" aria-pressed="false" data-v="grid">Grid</button></div></div>
+    <section class="wrap" style="padding-bottom:96px"><div id="plist" class="plist">${C.projects.map(projRow).join('')}</div></section>
+    <section class="s wrap band-w">
+      <div class="shead"><h2 class="t">Archive</h2><span class="mu">Smaller things, experiments and talks.</span></div>
+      <table class="tbl"><thead><tr class="mono mu"><th>Year</th><th>Project</th><th>Type</th><th>Link</th></tr></thead><tbody>${C.archive.map(([y,p,t,l,h]) => `<tr><td class="mono mu">${esc(y)}</td><td>${esc(p)}</td><td class="mono mu">${esc(t)}</td><td><a href="${esc(h)}">${esc(l)}</a></td></tr>`).join('')}</tbody></table>
+    </section></div>`;
+  },
+
+  about: () => `<div class="view">
+    <section class="ab wrap">
+      <div class="portrait"><canvas id="portrait" aria-hidden="true"></canvas>${mono('Your portrait goes here','')}</div>
+      <div>${mono('About')}<h1>${esc(C.about.headline)}</h1>${C.about.body.map(p => `<p>${esc(p)}</p>`).join('')}
+        <div class="now">${mono('Now')}${C.about.now.map(n => `<span>—&nbsp; ${esc(n)}</span>`).join('')}</div>
+        <div class="ctas"><a class="btn solid mono" href="${esc(C.resume)}">Download résumé</a><a class="btn mono" href="${esc(C.github)}" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+    </section>
+    <section class="s wrap band-w"><div class="shead"><h2 class="t">Experience</h2><span class="mu">Full history on the résumé.</span></div>
+      ${C.experience.map(([y,r,c,pts]) => `<div class="xp">${mono(y)}<div><div style="font-size:22px;letter-spacing:-.02em">${esc(r)}</div><div class="mu">${esc(c)}</div></div><ul>${pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`).join('')}</section>
+    <section class="s wrap"><div class="cols">${C.about.extra.map(([k,v,s]) => `<div class="col">${mono(k)}<h3>${esc(v)}</h3><p>${esc(s)}</p></div>`).join('')}</div></section>
+  </div>`,
+
+  writing: () => `<div class="view">
+    <div class="phead wrap"><h1 class="big">Writing</h1><p>Notes on systems, evals and the craft of shipping. Roughly once a month.</p></div>
+    <section class="wrap" style="padding-bottom:120px">${C.posts.map(([d,t,s,m,h]) => `<a class="wrow" href="${esc(h)}">${mono(d)}<div><h3>${esc(t)}</h3><p>${esc(s)}</p></div>${mono(m)}</a>`).join('')}</section>
+  </div>`,
+
+  contact: () => `<div class="view">
+    <div class="wrap" style="padding-top:64px;padding-bottom:64px">${mono('Contact')}<h1 class="big" style="font-size:clamp(88px,14.4vw,208px);margin-top:24px">Let’s talk.</h1></div>
+    <section class="cgrid wrap">
+      <div>
+        <div class="crow">${mono('Email')}<div class="email"><a class="em" style="font-size:clamp(28px,2.8vw,40px);letter-spacing:-.03em" href="mailto:${esc(C.email)}">${esc(C.email)}</a><button class="copy light mono" data-copy>Copy</button></div></div>
+        <div class="crow">${mono('Elsewhere')}<span><a href="${esc(C.github)}" target="_blank" rel="noopener">GitHub ↗</a>&nbsp;&nbsp; <a href="${esc(C.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>&nbsp;&nbsp; <a href="${esc(C.resume)}">Résumé ↗</a></span></div>
+        <div class="crow">${mono('Availability')}<span>${esc(C.availability)}</span></div>
+        <div class="crow">${mono('Response time')}<span>${esc(C.responseTime)}</span></div>
+        <div class="crow">${mono('Local time')}<span class="clock2">—</span></div>
+      </div>
+      <form class="msg" id="msg" novalidate>
+        <div style="font-size:28px;letter-spacing:-.02em">Send a message</div>
+        <label for="f-name">${mono('Name')}<input id="f-name" name="name" autocomplete="name" placeholder="Your name" required></label>
+        <label for="f-email">${mono('Email')}<input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></label>
+        <label for="f-body">${mono('What’s it about?')}<textarea id="f-body" name="body" placeholder="A role, a project, or just hello" required></textarea></label>
+        <div class="send"><span class="mu" style="font-size:13px">Opens your email app with this message. Email: ${esc(C.email)}</span><button class="btn solid mono" type="submit">Send message</button></div>
+      </form>
+    </section>
+  </div>`,
+
+  case: (p) => { const i = C.projects.indexOf(p), nx = C.projects.slice(i+1).concat(C.projects.slice(0,i)).find(hasCase) || p;
+    const secs = [['context','Context'],['approach','Approach'],p.files&&['architecture','Architecture'],['results','Results'],['ship','Ship']].filter(Boolean);
+    return `<div class="view">
+    <div class="cs-head wrap">
+      <a class="mono mu" href="#work" style="min-height:24px">← All work</a>${mono('Case study — '+p.year)}
+      <h1 class="big">${esc(p.title)}</h1><p class="sub">${esc(p.sub)}</p>
+      <div class="cs-meta">${[['Role',p.role],['Team',p.team],['Timeline',p.time]].map(([k,v]) => `<div>${mono(k)}<span>${esc(v)}</span></div>`).join('')}<div>${mono('Links')}<span>${p.repo?`<a href="${esc(p.repo)}" target="_blank" rel="noopener">Repo ↗</a>`:'Private repo'}${p.live?` &nbsp; <a href="${esc(p.live)}" target="_blank" rel="noopener">Live ↗</a>`:''}</span></div></div>
+      <div class="stackrow">${chips(p.stack)}</div>
+    </div>
+    <div class="wrap">${traceHTML(p)}</div>
+    <nav class="sindex wrap mono" aria-label="Sections">${secs.map(([id,n],k) => `<a href="#case-${esc(p.slug)}" data-sec="${id}" class="${k?'':'on'}">${n}</a>`).join('')}</nav>
+    <section class="s wrap ctx" id="context"><div>${mono('Context')}<h2>${esc(p.context[0])}</h2></div><div>${p.context.slice(1).map(t => `<p>${esc(t)}</p>`).join('')}</div></section>
+    <section class="s wrap band-w" id="approach">${mono('Approach')}<div class="cols" style="margin-top:48px">${p.approach.map(([t,b]) => `<div class="col" style="gap:14px"><h3 style="font-size:26px">${esc(t)}</h3><p>${esc(b)}</p></div>`).join('')}</div></section>
+    ${p.files ? `<section class="s wrap" id="architecture"><div class="shead"><div>${mono('Architecture')}<h2 class="t" style="margin-top:16px;font-size:44px">Explore the codebase</h2></div><span class="mu">Click a folder to open it, click a file to read it.</span></div>
+      <div class="explorer"><div class="tree" id="tree" role="tree" aria-label="Project files"></div><div class="viewer"><div class="vt"><span id="vName">Select a file</span><span class="mu" id="vInfo"></span></div><div id="vBody" style="display:flex;flex:1"><div class="empty">Select a file to view its implementation.</div></div></div></div></section>` : ''}
+    <section class="s results" id="results"><div class="wrap">${mono('Results','')}<div class="figs">${p.results.map(([n,t]) => `<div><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('')}</div></div></section>
+    <section class="s wrap" id="ship">${mono('Ship')}<h2 class="t" style="margin-top:16px;font-size:44px">From pull request to production</h2>
+      <div class="pipe">${p.pipeline.map(([n,t,h],k) => `${k?'<i></i>':''}<div class="${h?'hi':''}"><span class="mono" style="opacity:.6">${esc(t)}</span><span style="font-size:18px">${esc(n)}</span></div>`).join('')}</div>
+      <p class="mu" style="margin-top:40px">Every case study links to its repository and a live demo where one exists.</p></section>
+    <a class="next wrap" href="#case-${esc(nx.slug)}"><div>${mono('Next project')}<b>${esc(nx.title)}</b></div>${ARR(64)}</a>
+  </div>`; }
+};
+
+/* ============================ behaviour ============================ */
+function initDots(canvas, opts = {}) {
+  const ctx = canvas.getContext('2d'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w, h, pts = [], mouse = { x: -1e4, y: -1e4 }, t = 0, raf, ink, accent;
+  const gap = opts.gap || 16;
+  function size() { const r = canvas.getBoundingClientRect(), d = devicePixelRatio || 1; w = r.width; h = r.height; canvas.width = w * d; canvas.height = h * d; ctx.setTransform(d,0,0,d,0,0); pts = [];
+    for (let y = gap/2; y < h; y += gap) for (let x = gap/2; x < w; x += gap) pts.push([x, y]); ink = getComputedStyle(document.body).color; accent = getComputedStyle(document.documentElement).getPropertyValue('--or').trim() || '#ea580c'; draw(); }
+  function draw() { ctx.clearRect(0,0,w,h); ctx.fillStyle = ink; const cx = w*(opts.cx??.6), cy = h*(opts.cy??.48);
+    for (const [x,y] of pts) { const dn = Math.hypot((x-cx)/w,(y-cy)/h); let v = Math.sin(dn*18 - t)*.5+.5; let fall = 1 - Math.min(1, dn*1.35);
+      if (opts.oval) { if (dn > .55) continue; fall = 1 - dn*1.6; }
+      const md = Math.hypot(x-mouse.x, y-mouse.y), push = Math.max(0, 1 - md/120);
+      const s = (1 + v*2.4*fall + push*3.5) / 2, a = Math.min(1, .14 + .75*v*fall + push*.6);
+      const ox = push ? (x-mouse.x)/md*push*10 : 0, oy = push ? (y-mouse.y)/md*push*10 : 0;
+      ctx.globalAlpha = a; ctx.fillStyle = (push > .35 || (v*fall > .78 && !opts.oval)) ? accent : ink; ctx.beginPath(); ctx.arc(x+ox, y+oy, Math.max(.6,s), 0, 7); ctx.fill(); }
+    ctx.globalAlpha = 1; }
+  function loop() { t += .018; draw(); raf = requestAnimationFrame(loop); }
+  const ro = new ResizeObserver(size); ro.observe(canvas);
+  canvas.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; if (reduce) draw(); });
+  canvas.addEventListener('pointerleave', () => { mouse = { x: -1e4, y: -1e4 }; if (reduce) draw(); });
+  if (!reduce) loop();
+  return () => { cancelAnimationFrame(raf); ro.disconnect(); };
+}
+
+function initPreview() {
+  const pv = document.getElementById('preview'); if (!matchMedia('(hover:hover)').matches) return;
+  let tx = 0, ty = 0, x = 0, y = 0, raf;
+  const step = () => { x += (tx-x)*.18; y += (ty-y)*.18; pv.style.left = x+'px'; pv.style.top = y+'px'; raf = requestAnimationFrame(step); };
+  document.querySelectorAll('.prow').forEach(r => {
+    r.addEventListener('pointerenter', e => { const p = C.projects.find(q => q.slug === r.dataset.slug); pv.innerHTML = previewHTML(p); tx = x = e.clientX + 200; ty = y = e.clientY; pv.classList.add('on'); cancelAnimationFrame(raf); step(); });
+    r.addEventListener('pointermove', e => { tx = e.clientX + 200; ty = e.clientY; });
+    r.addEventListener('pointerleave', () => { pv.classList.remove('on'); cancelAnimationFrame(raf); });
+  });
+}
+
+function initTree(p) {
+  const tree = document.getElementById('tree'); if (!tree) return;
+  const node = (n, path) => { const id = path + n.name; if (n.children) { const open = n.open ? 'true' : 'false';
+      return `<li role="treeitem" aria-expanded="${open}"><button data-dir="${esc(id)}">${FOLDER}${esc(n.name)}/</button><ul role="group" ${n.open?'':'hidden'}>${n.children.map(c => node(c, id+'/')).join('')}</ul></li>`; }
+    return `<li role="treeitem"><button data-file="${esc(id)}">${FILE}${esc(n.name)}</button></li>`; };
+  const files = {}; (function walk(n, path) { for (const c of n.children) { const id = path + c.name; if (c.children) walk(c, id + '/'); else files[id] = c; } })(p.files, '');
+  tree.innerHTML = `<div class="mu" style="padding:0 10px 12px">${esc(p.files.name)}/</div><ul>${p.files.children.map(c => node(c,'')).join('')}</ul>`;
+  const show = id => { const f = files[id]; tree.querySelectorAll('[data-file]').forEach(b => b.classList.toggle('sel', b.dataset.file === id));
+    const lines = f.code.split('\n'), kw = /^\s*(from|import|def|class|return|if|raise|func|name:|on:|jobs:|@|#)/;
+    document.getElementById('vName').textContent = id; document.getElementById('vInfo').textContent = (id.split('.').pop().toUpperCase()) + ' · ' + lines.length + ' lines';
+    document.getElementById('vBody').innerHTML = `<pre class="code">${lines.map(l => `<span class="${kw.test(l)?'k':''}">${esc(l) || ' '}</span>`).join('')}</pre>`; };
+  tree.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.dir) { const li = b.parentElement, ul = li.querySelector(':scope > ul'); if (Date.now() - (+li.dataset.hov || 0) < 700) return; const open = li.getAttribute('aria-expanded') !== 'true'; li.setAttribute('aria-expanded', open); ul.hidden = !open; }
+    else show(b.dataset.file); });
+  tree.addEventListener('pointerover', e => { const b = e.target.closest('[data-dir]'); if (b && matchMedia('(hover:hover)').matches) { const li = b.parentElement; if (li.getAttribute('aria-expanded') !== 'true') li.dataset.hov = Date.now(); li.setAttribute('aria-expanded', 'true'); li.querySelector(':scope > ul').hidden = false; } });
+  const first = Object.keys(files).find(k => k.endsWith('runner.py')) || Object.keys(files)[0]; if (first) show(first);
+}
+
+function initSpy() {
+  const links = [...document.querySelectorAll('.sindex a')]; if (!links.length) return;
+  links.forEach(a => a.addEventListener('click', e => { e.preventDefault(); document.getElementById(a.dataset.sec)?.scrollIntoView({ behavior: 'smooth' }); }));
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('on', a.dataset.sec === en.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
+  links.forEach(a => { const s = document.getElementById(a.dataset.sec); if (s) io.observe(s); });
+  spyObserver = io;
+}
+
+function initWork() {
+  const list = document.getElementById('plist'); if (!list) return;
+  let filter = 'All', view = 'list';
+  const render = () => { const items = C.projects.filter(p => filter === 'All' || p.type === filter);
+    if (view === 'list') { list.className = 'plist'; list.innerHTML = items.map(projRow).join(''); initPreview(); }
+    else { list.className = 'pgrid'; list.innerHTML = items.map(p => `<a class="pcard" href="${esc(href(p))}"><div class="thumb trace" style="font-size:10px">${(p.trace||[['request',0,1],['work',.1,.6,1,'hi'],['respond',.8,.2,1]]).slice(0,5).map(([n,s,l,,c]) => `<div class="tr" style="height:22px;grid-template-columns:90px 1fr"><span>${esc(n)}</span><div class="lane" style="height:6px"><i class="b ${c||''}" style="height:6px;left:${s*100}%;width:${Math.max(l*100,3)}%"></i></div></div>`).join('')}</div>${mono(p.year)}<h3>${esc(p.title)} — ${esc(p.tagline)}</h3><span class="mu">${esc(p.summary)}</span><div class="stackrow">${chips(p.stack.slice(0,3))}</div></a>`).join(''); } };
+  document.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => { filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); }));
+  document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => { view = b.dataset.v; document.querySelectorAll('[data-v]').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); }));
+}
+
+function initForm() {
+  const f = document.getElementById('msg'); if (!f) return;
+  f.addEventListener('submit', e => { e.preventDefault(); if (!f.reportValidity()) return;
+    const d = new FormData(f), sub = encodeURIComponent('Hello from ' + d.get('name')), body = encodeURIComponent(d.get('body') + '\n\n— ' + d.get('name') + ' (' + d.get('email') + ')');
+    location.href = `mailto:${C.email}?subject=${sub}&body=${body}`; toast('Opening your email app…'); });
+}
+
+let cleanup = null, spyObserver = null;
+function route() {
+  const h = (location.hash || '#home').slice(1);
+  if (h === 'top') { scrollTo({ top: 0, behavior: 'smooth' }); history.replaceState(null, '', location.pathname + location.search); return; }
+  if (cleanup) { cleanup(); cleanup = null; } if (spyObserver) { spyObserver.disconnect(); spyObserver = null; }
+  document.getElementById('preview').classList.remove('on');
+  let page = 'home', proj;
+  if (h.startsWith('case-')) { proj = C.projects.find(p => p.slug === h.slice(5) && hasCase(p)); page = proj ? 'case' : 'work'; }
+  else if (PAGES[h] && h !== 'case') page = h;
+  app.innerHTML = page === 'case' ? PAGES.case(proj) : PAGES[page]();
+  document.getElementById('footer').hidden = page === 'contact';
+  document.querySelectorAll('.links a').forEach(a => { if (a.getAttribute('href') === '#' + (page === 'case' ? 'work' : page)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  const dc = document.getElementById('dots'); if (dc) cleanup = initDots(dc);
+  const pc = document.getElementById('portrait'); if (pc) cleanup = initDots(pc, { gap: 14, cx: .5, cy: .45, oval: true });
+  initPreview(); initWork(); initForm(); if (proj) { initTree(proj); initSpy(); }
+  bindCopy(); tick(); scrollTo(0, 0); closeMenu();
+}
+
+function bindCopy() { document.querySelectorAll('[data-copy]').forEach(b => { if (b.dataset.bound) return; b.dataset.bound = 1;
+  b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(C.email); b.textContent = 'Copied'; toast('Email copied'); } catch { toast(C.email); } setTimeout(() => b.textContent = 'Copy', 1600); }); }); }
+
+function tick() { const t = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: C.timeZone }).format(new Date());
+  document.querySelectorAll('.clock').forEach(c => c.textContent = C.tzLabel + ' ' + t);
+  document.querySelectorAll('.clock2').forEach(c => c.textContent = t + ' in ' + C.city.split(',')[0]); }
+setInterval(tick, 15000);
+
+const menu = document.getElementById('menu'), ob = document.getElementById('openMenu');
+function openMenu() { menu.hidden = false; requestAnimationFrame(() => menu.classList.add('open')); ob.setAttribute('aria-expanded', 'true'); document.getElementById('closeMenu').focus(); }
+function closeMenu() { if (menu.hidden) return; menu.classList.remove('open'); ob.setAttribute('aria-expanded', 'false'); setTimeout(() => menu.hidden = true, 450); }
+ob.addEventListener('click', openMenu); document.getElementById('closeMenu').addEventListener('click', closeMenu);
+addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>

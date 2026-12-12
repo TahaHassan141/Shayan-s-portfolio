@@ -50,7 +50,6 @@ h2.t{font-weight:300;font-size:clamp(36px,4.2vw,56px);letter-spacing:-.04em;line
 .ld.in::before{transform:none}
 #loader{position:fixed;inset:0;z-index:100;contain:strict;background:#0a0a0a;color:#f7f7f7;display:grid;place-items:center;align-content:center;gap:clamp(12px,2vw,24px);text-align:center;overflow:hidden}
 #ldNum{display:grid;place-items:center;justify-self:stretch;height:1.25em;font:300 clamp(120px,26vw,420px)/1 Geist,system-ui,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap}
-#ldLang{justify-self:stretch;font:400 clamp(14px,1.3vw,20px)/1.4 "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;color:#a3a3a3;min-height:1.4em}
 html.ld-on{overflow:hidden}
 #curtain{position:fixed;inset:0;z-index:90;background:#0a0a0a;color:#f7f7f7;display:grid;place-items:center;transform:translateY(100%);pointer-events:none}
 #curtain span{color:var(--ord);font:300 clamp(64px,12vw,200px)/1 Geist,system-ui,sans-serif;letter-spacing:-.05em;text-align:center;padding-inline:var(--m)}
@@ -59,12 +58,12 @@ html.ld-on{overflow:hidden}
 </style>
 </head>
 <body>
-<div id="loader" aria-hidden="true"><div id="ldNum">0%</div><div id="ldLang">English</div></div>
+<div id="loader" aria-hidden="true"><div id="ldNum">0%</div></div>
 <script>
 /* Intro loader: counts 1 → 100, each step written in a different language (100 in total). Edit the two lists to change them. */
 window.LD = { ready: false, q: [], run(f) { this.ready ? f() : this.q.push(f); } };
 (() => {
-  const el = document.getElementById('loader'), num = document.getElementById('ldNum'), lang = document.getElementById('ldLang');
+  const el = document.getElementById('loader'), num = document.getElementById('ldNum');
   const done = () => { el.remove(); document.documentElement.classList.remove('ld-on'); LD.ready = true; LD.q.splice(0).forEach(f => f()); };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.Intl || !el.animate) { done(); return; }
   document.documentElement.classList.add('ld-on');
@@ -73,21 +72,20 @@ window.LD = { ready: false, q: [], run(f) { this.ready ? f() : this.q.push(f); }
   const LAT = ['fr','ru','de','ko','es','el','tr','he','it','uk','pt','ka','nl','hy','sv','pl','am','vi','eu','sw','cs','id','fi','zh-Hant','hu','ro','da','nb','is','mn','bg','kk','sr','be','mk','hr','sl','sk','lt','lv','et','sq','bs','az','uz','ky','tg','ga','cy','ca','gl','mt','lb','fo','af','zu','xh','yo','ig','ha','so','ti','rw','mg','ms','fil','jv','haw','mi','eo','si','ln'];
   const L = []; for (let i = 0, a = 0, b = 0; i < 99; i++) L.push((a + 1) / NAT.length <= (i + 1) / 99 && a < NAT.length ? NAT[a++] : (b < LAT.length ? LAT[b++] : NAT[a++]));
   L.push('en');
-  const NAME = {"ar": "العربية", "ja": "日本語", "hi": "हिन्दी", "th": "ไทย", "bn": "বাংলা", "fa": "فارسی", "ta": "தமிழ்", "zh": "中文", "km": "ខ្មែរ", "gu": "ગુજરાતી", "my": "မြန်မာ", "te": "తెలుగు", "lo": "ລາວ", "kn": "ಕನ್ನಡ", "ur": "اردو", "ml": "മലയാളം", "pa": "ਪੰਜਾਬੀ", "mr": "मराठी", "or": "ଓଡ଼ିଆ", "ne": "नेपाली", "bo": "བོད་སྐད་", "ps": "پښتو", "as": "অসমীয়া", "dz": "རྫོང་ཁ", "ckb": "کوردیی ناوەندی", "sd": "سنڌي", "yue": "粵語", "fr": "Français", "ru": "Русский", "de": "Deutsch", "ko": "한국어", "es": "Español", "el": "Ελληνικά", "tr": "Türkçe", "he": "עברית", "it": "Italiano", "uk": "Українська", "pt": "Português", "ka": "ქართული", "nl": "Nederlands", "hy": "Հայերեն", "sv": "Svenska", "pl": "Polski", "am": "አማርኛ", "vi": "Tiếng Việt", "eu": "Euskara", "sw": "Kiswahili", "cs": "Čeština", "id": "Indonesia", "fi": "Suomi", "zh-Hant": "繁體中文", "hu": "Magyar", "ro": "Română", "da": "Dansk", "nb": "Norsk bokmål", "is": "Íslenska", "mn": "Монгол", "bg": "Български", "kk": "Қазақ тілі", "sr": "Српски", "be": "Беларуская", "mk": "Македонски", "hr": "Hrvatski", "sl": "Slovenščina", "sk": "Slovenčina", "lt": "Lietuvių", "lv": "Latviešu", "et": "Eesti", "sq": "Shqip", "bs": "Bosanski", "az": "Azərbaycan", "uz": "O‘zbek", "ky": "Кыргызча", "tg": "Тоҷикӣ", "ga": "Gaeilge", "cy": "Cymraeg", "ca": "Català", "gl": "Galego", "mt": "Malti", "lb": "Lëtzebuergesch", "fo": "Føroyskt", "af": "Afrikaans", "zu": "IsiZulu", "xh": "IsiXhosa", "yo": "Èdè Yorùbá", "ig": "Igbo", "ha": "Hausa", "so": "Soomaali", "ti": "ትግርኛ", "rw": "Ikinyarwanda", "mg": "Malagasy", "ms": "Melayu", "fil": "Filipino", "jv": "Jawa", "haw": "ʻŌlelo Hawaiʻi", "mi": "Māori", "eo": "Esperanto", "si": "සිංහල", "ln": "Lingála", "en": "English"};
   // Unicode code point of each script's zero, so digits show natively even where a browser lacks that language's number data
   const Z = { arab: 0x660, arabext: 0x6F0, deva: 0x966, beng: 0x9E6, guru: 0xA66, gujr: 0xAE6, orya: 0xB66, tamldec: 0xBE6, telu: 0xC66, knda: 0xCE6, mlym: 0xD66, thai: 0xE50, laoo: 0xED0, tibt: 0xF20, mymr: 0x1040, khmr: 0x17E0 };
   const D = '〇一二三四五六七八九', cjk = n => n < 10 ? D[n] : (n >= 20 ? D[Math.floor(n / 10)] : '') + '十' + (n % 10 ? D[n % 10] : '');
   const fmt = (k) => { const loc = L[k - 1], base = loc.split('-u-')[0];
     let t; if (base === 'ja' || base === 'zh') t = cjk(k) + '%'; else { try { t = new Intl.NumberFormat(loc, { style: 'percent' }).format(k / 100); } catch { t = k + '%'; }
       const z = Z[(loc.split('-u-nu-')[1] || '')]; if (z) t = t.replace(/[0-9]/g, d => String.fromCharCode(z + +d)); }
-    return [t, NAME[base] || base, base]; };
-  const DUR = 2600, t0 = performance.now(); let shown = 0, fontsOk = false;
+    return [t, base]; };
+  const DUR = 4000, t0 = performance.now(); let shown = 0, fontsOk = false;
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => fontsOk = true);
   setTimeout(() => fontsOk = true, 4500);
   const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   const frame = now => {
     const p = Math.min(1, (now - t0) / DUR), target = Math.min(fontsOk ? 100 : 99, Math.round(ease(p) * 100));
-    if (target > shown) { shown++; const [t, n, b] = fmt(shown); num.textContent = t; num.lang = lang.lang = b; lang.textContent = n; }
+    if (target > shown) { shown++; const [t, b] = fmt(shown); num.textContent = t; num.lang = b; }
     if (shown < 100) return requestAnimationFrame(frame);
     setTimeout(() => {
       num.animate([{ transform: 'none' }, { transform: 'translateY(-30%)', opacity: 0 }], { duration: 700, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });

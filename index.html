@@ -60,32 +60,20 @@ html.ld-on{overflow:hidden}
 <body>
 <div id="loader" aria-hidden="true"><div id="ldNum">0%</div></div>
 <script>
-/* Intro loader: counts 1 → 100, each step written in a different language (100 in total). Edit the two lists to change them. */
+/* Intro loader: counts 1 → 100% before the site appears. */
 window.LD = { ready: false, q: [], run(f) { this.ready ? f() : this.q.push(f); } };
 (() => {
   const el = document.getElementById('loader'), num = document.getElementById('ldNum');
   const done = () => { el.remove(); document.documentElement.classList.remove('ld-on'); LD.ready = true; LD.q.splice(0).forEach(f => f()); };
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.Intl || !el.animate) { done(); return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !el.animate) { done(); return; }
   document.documentElement.classList.add('ld-on');
-  // Languages with their own digits, and languages that write 0–9 but format percent their own way
-  const NAT = ['ar-u-nu-arab','ja','hi-u-nu-deva','th-u-nu-thai','bn-u-nu-beng','fa-u-nu-arabext','ta-u-nu-tamldec','zh','km-u-nu-khmr','gu-u-nu-gujr','my-u-nu-mymr','te-u-nu-telu','lo-u-nu-laoo','kn-u-nu-knda','ur-u-nu-arabext','ml-u-nu-mlym','pa-u-nu-guru','mr-u-nu-deva','or-u-nu-orya','ne-u-nu-deva','bo-u-nu-tibt','ps-u-nu-arabext','as-u-nu-beng','dz-u-nu-tibt','ckb-u-nu-arab','sd-u-nu-arab','yue'];
-  const LAT = ['fr','ru','de','ko','es','el','tr','he','it','uk','pt','ka','nl','hy','sv','pl','am','vi','eu','sw','cs','id','fi','zh-Hant','hu','ro','da','nb','is','mn','bg','kk','sr','be','mk','hr','sl','sk','lt','lv','et','sq','bs','az','uz','ky','tg','ga','cy','ca','gl','mt','lb','fo','af','zu','xh','yo','ig','ha','so','ti','rw','mg','ms','fil','jv','haw','mi','eo','si','ln'];
-  const L = []; for (let i = 0, a = 0, b = 0; i < 99; i++) L.push((a + 1) / NAT.length <= (i + 1) / 99 && a < NAT.length ? NAT[a++] : (b < LAT.length ? LAT[b++] : NAT[a++]));
-  L.push('en');
-  // Unicode code point of each script's zero, so digits show natively even where a browser lacks that language's number data
-  const Z = { arab: 0x660, arabext: 0x6F0, deva: 0x966, beng: 0x9E6, guru: 0xA66, gujr: 0xAE6, orya: 0xB66, tamldec: 0xBE6, telu: 0xC66, knda: 0xCE6, mlym: 0xD66, thai: 0xE50, laoo: 0xED0, tibt: 0xF20, mymr: 0x1040, khmr: 0x17E0 };
-  const D = '〇一二三四五六七八九', cjk = n => n < 10 ? D[n] : (n >= 20 ? D[Math.floor(n / 10)] : '') + '十' + (n % 10 ? D[n % 10] : '');
-  const fmt = (k) => { const loc = L[k - 1], base = loc.split('-u-')[0];
-    let t; if (base === 'ja' || base === 'zh') t = cjk(k) + '%'; else { try { t = new Intl.NumberFormat(loc, { style: 'percent' }).format(k / 100); } catch { t = k + '%'; }
-      const z = Z[(loc.split('-u-nu-')[1] || '')]; if (z) t = t.replace(/[0-9]/g, d => String.fromCharCode(z + +d)); }
-    return [t, base]; };
   const DUR = 4000, t0 = performance.now(); let shown = 0, fontsOk = false;
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => fontsOk = true);
   setTimeout(() => fontsOk = true, 4500);
   const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   const frame = now => {
     const p = Math.min(1, (now - t0) / DUR), target = Math.min(fontsOk ? 100 : 99, Math.round(ease(p) * 100));
-    if (target > shown) { shown++; const [t, b] = fmt(shown); num.textContent = t; num.lang = b; }
+    if (target > shown) { shown++; num.textContent = shown + '%'; }
     if (shown < 100) return requestAnimationFrame(frame);
     setTimeout(() => {
       num.animate([{ transform: 'none' }, { transform: 'translateY(-30%)', opacity: 0 }], { duration: 700, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });

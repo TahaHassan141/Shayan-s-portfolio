@@ -20,7 +20,7 @@ Routing uses `#hash` links, so it works on any static host:
 
 ## Intro loader
 
-On first load the site counts from 1 to 100%, writing each step in a different language (about 4 seconds). The languages are the `NAT` and `LAT` lists in the small script right after `<body>`. Visitors who turn on reduced motion skip it.
+On first load the site counts from 1 to 100% (about 4 seconds) before the page appears. Visitors who turn on reduced motion skip it.
 
 ## Colours
 

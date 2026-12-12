@@ -89,7 +89,7 @@ window.LD = { ready: false, q: [], run(f) { this.ready ? f() : this.q.push(f); }
 .skip{position:absolute;left:-999px;top:8px;background:var(--inv);color:var(--invt);padding:10px 14px;z-index:99}.skip:focus{left:8px}
 header.nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:56px;height:72px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
 .brand{display:flex;gap:12px;align-items:baseline}.brand b{font-weight:500;font-size:15px}
-.links{display:flex;gap:32px}.links a{color:var(--mu);transition:color .2s}.links a:hover,.links a[aria-current=page]{color:var(--ink)}.links a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:2px;text-underline-offset:8px}
+.links{display:flex;gap:32px;margin-left:auto}.links a{color:var(--mu);transition:color .2s}.links a:hover,.links a[aria-current=page]{color:var(--ink)}.links a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:2px;text-underline-offset:8px}
 .menu-btn,.icon-btn{display:none;place-items:center;width:44px;height:44px;margin-right:-13px;margin-left:auto}.icon-btn{display:grid}
 #menu{position:fixed;inset:0;z-index:60;background:#0a0a0a;color:#f7f7f7;padding:0 var(--m) 32px;display:flex;flex-direction:column;transform:translateY(-100%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
 #menu[hidden]{display:none}#menu.open{transform:none}#menu .top{display:flex;justify-content:space-between;align-items:center;height:72px}

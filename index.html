@@ -102,7 +102,7 @@ section.s{padding-block:clamp(72px,9vw,120px)}
 .prow .sum{color:var(--mu);font-size:15px}.prow .stack{display:flex;flex-wrap:wrap;gap:6px}
 .prow .arr{transition:transform .3s,color .3s}.prow:hover .arr{transform:translate(3px,-3px);color:var(--or)}
 .plist:hover .prow{opacity:.35}.plist:hover .prow:hover{opacity:1}
-.preview{position:fixed;left:0;top:0;z-index:30;width:340px;height:230px;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.9) rotate(-2deg);transition:opacity .25s,transform .25s;border-radius:6px;background:#0a0a0a;color:#a3a3a3;padding:14px 16px;box-shadow:0 20px 40px rgba(0,0,0,.18);font:400 10px/1 "Geist Mono",monospace}
+.preview{position:fixed;left:0;top:0;z-index:30;width:380px;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.9) rotate(-2deg);transition:opacity .25s,transform .25s;border-radius:8px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.18)}
 .preview.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-2deg)}
 .preview .ph{display:flex;justify-content:space-between;margin-bottom:22px}.preview .ph b{color:#f7f7f7;font-weight:400}
 .preview .r{display:grid;grid-template-columns:90px 1fr;align-items:center;height:24px}.preview .bar{height:8px;border-radius:1px;background:#525252}.preview .bar.hi{background:var(--or)}
@@ -141,8 +141,23 @@ footer h2{font-weight:300;font-size:clamp(44px,6.7vw,96px);letter-spacing:-.04em
 .fbtn{min-height:40px;padding:0 16px;border:1px solid var(--ln);border-radius:100px}.fbtn[aria-pressed=true]{background:var(--or);color:#fff;border-color:var(--or)}
 .vtog{margin-left:auto;display:flex;gap:16px}.vtog button{min-height:40px;color:var(--mu)}.vtog button[aria-pressed=true]{color:var(--or)}
 .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.pcard{display:grid;gap:14px;padding:20px;background:var(--card);border:1px solid var(--ln);border-radius:4px;transition:border-color .2s}.pcard:hover{border-color:var(--or)}
-.pcard .thumb{aspect-ratio:16/10;border-radius:3px;background:#0a0a0a;padding:12px}.pcard h3{margin:0;font-weight:400;font-size:22px;letter-spacing:-.02em}
+.fit{position:relative;width:100%}.fit>.shot{position:absolute;left:0;top:0;transform-origin:0 0}
+.pgrid{row-gap:56px!important}
+.pcard{display:grid;gap:12px;align-content:start}
+.pthumb{position:relative;border-radius:6px;overflow:hidden;background:var(--back);aspect-ratio:437/300;padding:7% 6% 0;outline:2px solid transparent;outline-offset:-2px;transition:outline-color .25s}
+.pthumb.dev{padding:0}.pthumb .fit{transition:transform .6s var(--ease)}
+.pcard:hover .pthumb{outline-color:var(--or)}.pcard:hover .pthumb .fit{transform:translateY(-6px)}
+.pthumb .open{position:absolute;right:16px;bottom:16px;display:inline-flex;gap:8px;align-items:center;padding:9px 13px;border-radius:100px;background:var(--or);color:#fff;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.pcard:hover .open{opacity:1;transform:none}
+.pcard .pm{display:flex;justify-content:space-between;align-items:center}.pcard:hover .pm svg{color:var(--or)}
+.pcard p{margin:0;color:var(--mu)}
+.stage{display:block;position:relative;border-radius:8px;overflow:hidden;padding:4.5% 9% 0}.cs-head+.wrap .stage{padding:4% 16% 0}.cs-head+.wrap .stage.dev{padding:0 20%}
+.stage .fit{transition:transform .8s var(--ease)}a.stage:hover .fit{transform:translateY(-8px)}
+.fhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.fhead h2{font-weight:300;font-size:clamp(30px,3.1vw,44px);letter-spacing:-.03em;line-height:1.05;margin:10px 0 0}
+.fmeta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:20px}.fmeta div{display:grid;gap:6px;padding-top:16px;border-top:1px solid var(--ln)}
+@media(max-width:860px){.fmeta{grid-template-columns:1fr 1fr}}
+.pcard h3{margin:0;font-weight:400;font-size:22px;letter-spacing:-.02em}
 @media(max-width:860px){.pgrid{grid-template-columns:1fr}}
 .tbl{width:100%;border-collapse:collapse}.tbl th{text-align:left;font-weight:400;padding:0 24px 12px 0}.tbl td{padding:18px 24px 18px 0;border-top:1px solid var(--ln);font-size:17px}.tbl td.mono{font-size:12px}
 @media(max-width:600px){.tbl thead{display:none}.tbl tr{display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--ln);padding:12px 0}.tbl td{border:0;padding:2px 0}.tbl td:nth-child(3){display:none}}
@@ -154,13 +169,13 @@ footer h2{font-weight:300;font-size:clamp(44px,6.7vw,96px);letter-spacing:-.04em
 .cs-head h1{font-size:clamp(80px,12.2vw,176px)}.cs-head .sub{font-size:clamp(22px,2vw,28px);font-weight:300;letter-spacing:-.02em;line-height:1.25;color:var(--ink2);max-width:820px;margin:0}
 .cs-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-top:24px;border-top:1px solid var(--ln)}.cs-meta div{display:grid;gap:6px}
 .stackrow{display:flex;flex-wrap:wrap;gap:6px}
-.trace{background:#0a0a0a;color:#a3a3a3;border-radius:8px;overflow:hidden;font:400 12px/1 "Geist Mono",monospace}
-.trace .tb{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 24px;border-bottom:1px solid #262626}
-.trace .tags{display:flex;gap:8px;flex-wrap:wrap}.trace .tags span{border:1px solid #404040;border-radius:100px;padding:4px 10px;color:#f7f7f7;font-size:11px}
+.trace{background:#0B1220;color:#7C8BA5;border:1px solid #1E2A44;border-radius:8px;overflow:hidden;font:400 12px/1 "Geist Mono",monospace}
+.trace .tb{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 24px;border-bottom:1px solid #1E2A44}
+.trace .tags{display:flex;gap:8px;flex-wrap:wrap}.trace .tags span{border:1px solid #2A3550;border-radius:100px;padding:4px 10px;color:#E6EDF7;font-size:11px}
 .trace .body{position:relative;padding:20px 24px 28px}
 .trace .tr{display:grid;grid-template-columns:minmax(120px,260px) 1fr;align-items:center;height:42px}
-.trace .lane{position:relative;height:10px}.trace .b{position:absolute;top:0;height:10px;border-radius:2px;background:#525252;transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
-.trace .b.hi{background:var(--or)}.trace .b.ev{background:#a3a3a3}.trace .tr.hi span{color:#f7f7f7}
+.trace .lane{position:relative;height:10px}.trace .b{position:absolute;top:0;height:10px;border-radius:2px;background:#33415C;transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+.trace .b.hi{background:#22D3EE}.trace .b.ev{background:#A78BFA}.trace .tr.hi span{color:#E6EDF7}
 @keyframes grow{from{transform:scaleX(0)}}
 .sindex{position:sticky;top:72px;z-index:20;display:flex;gap:32px;overflow-x:auto;padding-block:18px;background:var(--bg);border-bottom:1px solid var(--ln)}
 .sindex a{flex:none;color:var(--mu);min-height:24px}.sindex a.on{color:var(--or)}
@@ -270,8 +285,8 @@ const CONTENT = {
     extra: [['Education','BSc Computer Science','Graduated 2019'],['Open source','Promptkit, pgwatch-lite','2.4k stars combined'],['Speaking','Tracing agents in production','Two conference talks']]
   },
   projects: [
-    { slug:'tracewise', year:'2026', title:'Tracewise', tagline:'LLM evals & tracing', type:'AI', summary:'Evals and traces for 40M model calls a month.', stack:['Python','ClickHouse','React','FastAPI','OpenTelemetry'],
-      sub:'Evals and tracing for a product team shipping LLM features every week.', role:'Tech lead, backend', team:'4 engineers, 1 designer', time:'Jan — Aug 2026', repo:'https://github.com/', live:'',
+    { slug:'tracewise', theme:'tw', featured:true, hero:'trace', year:'2026', title:'Tracewise', tagline:'LLM evals & tracing', type:'AI', summary:'Evals and traces for 40M model calls a month.', stack:['Python','ClickHouse','React','FastAPI','OpenTelemetry'],
+      url:'tracewise.dev/evals/support-assistant', sub:'Evals and tracing for a product team shipping LLM features every week.', role:'Tech lead, backend', team:'4 engineers, 1 designer', time:'Jan — Aug 2026', repo:'https://github.com/', live:'',
       context:['Model updates kept breaking things nobody had tested.','The support assistant was rebuilt on a new model every few weeks. Each upgrade fixed some answers and quietly broke others, and the team only found out from customer tickets.','My goal: make every model or prompt change measurable before it ships, without slowing a team that deploys daily.'],
       approach:[['Trace everything','Instrumented every model call, tool call and retrieval with OpenTelemetry spans.'],['Turn traces into evals','Any bad trace becomes a test case with one click, so the suite grows from real failures.'],['Gate releases on evals','CI runs the suite on every PR and blocks a merge when scores regress.']],
       results:[['40M','model calls traced every month'],['−72%','regressions reaching users'],['6 min','from pull request to eval report']],
@@ -280,7 +295,7 @@ const CONTENT = {
       files:{ name:'tracewise', children:[
         { name:'api', children:[{name:'routes.py',code:'from fastapi import APIRouter\nfrom .traces import list_traces\n\nrouter = APIRouter(prefix="/v1")\n\n@router.get("/traces")\ndef traces(limit: int = 50):\n    return list_traces(limit=limit)'}]},
         { name:'evals', open:true, children:[
-          {name:'runner.py',code:'from tracewise import Dataset, Report, score\n\ndef run_suite(model: str, suite: str) -> Report:\n    cases = Dataset.load(suite)\n    results = [score(model, case) for case in cases]\n    report = Report.from_results(results)\n    if report.regressions:\n        raise ReleaseBlocked(report.summary())\n    return report'},
+          {name:'runner.py',main:true,code:'from tracewise import Dataset, Report, score\n\ndef run_suite(model: str, suite: str) -> Report:\n    cases = Dataset.load(suite)\n    results = [score(model, case) for case in cases]\n    report = Report.from_results(results)\n    if report.regressions:\n        raise ReleaseBlocked(report.summary())\n    return report'},
           {name:'datasets.py',code:'class Dataset:\n    @classmethod\n    def load(cls, name: str) -> list[Case]:\n        rows = store.query("select * from cases where suite = %s", name)\n        return [Case(**r) for r in rows]'},
           {name:'scorers', children:[{name:'groundedness.py',code:'def groundedness(answer: str, sources: list[str]) -> float:\n    claims = split_claims(answer)\n    supported = [c for c in claims if any(entails(s, c) for s in sources)]\n    return len(supported) / max(len(claims), 1)'}]}
         ]},
@@ -289,18 +304,79 @@ const CONTENT = {
         { name:'README.md', code:'# Tracewise\n\nTracing and evals for LLM features.\nRun `make dev` to start the stack locally.'}
       ]}
     },
-    { slug:'ledger', year:'2025', title:'Ledger', tagline:'event-sourced payments core', type:'Infrastructure', summary:'Moved a monolith to streams; p99 down 61%.', stack:['Go','Kafka','Postgres'],
-      sub:'Splitting a payments monolith into event streams without a single missed transaction.', role:'Lead engineer', team:'6 engineers', time:'2024 — 2025', repo:'', live:'',
-      context:['One database, every team, all the incidents.','Payments, payouts and reporting shared one Postgres schema. Every release was a coordination exercise and peak traffic made the p99 unpredictable.','I proposed an event-sourced core so each team could own its reads while one log stayed the source of truth.'],
-      approach:[['Strangle, don’t rewrite','Moved one flow at a time behind the existing API.'],['Make every write idempotent','Keys on every command so retries are always safe.'],['Prove it with replays','Replayed a year of production events against the new core before cut-over.']],
-      results:[['−61%','p99 latency at peak'],['0','lost transactions during migration'],['3×','faster weekly release cadence']],
-      pipeline:[['Pull request','0:00'],['Unit & contract','2:10'],['Replay test','7:30',1],['Shadow traffic','—'],['Production','—']],
-      trace:[['POST /payments',0,1],['idempotency.check',.02,.06,1],['ledger.append',.1,.3,1,'hi'],['kafka.publish',.42,.2,1],['projection.update',.65,.25,2,'ev'],['respond',.92,.08,1]]
+    { slug:'ledger', theme:'lg', year:'2025', title:'Ledger', tagline:'event-sourced payments core', type:'Infrastructure', summary:'Moved a monolith to streams; p99 down 61%.', stack:['Go','Kafka','Postgres','gRPC','Terraform'],
+      url:'ledger.internal/payments', sub:'Splitting a payments monolith into event streams without a single missed transaction.', role:'Lead engineer', team:'6 engineers', time:'2024 — 2025', repo:'', live:'',
+      context:['One database, every team, all the incidents.','Payments, payouts and reporting all shared one Postgres schema. Every release needed four teams to coordinate, and peak traffic made latency unpredictable.','I proposed an event-sourced core: one append-only log as the source of truth, with each team owning its own read models.'],
+      approach:[['Strangle, don’t rewrite','Moved one payment flow at a time behind the existing API.'],['Idempotent by default','Every command carries a key, so retries are always safe.'],['Prove it with replays','Replayed a year of production events against the new core before cut-over.']],
+      results:[['−61%','p99 latency at peak'],['0','lost transactions in the migration'],['3×','faster release cadence']],
+      pipeline:[['Pull request','0:00'],['Unit & contract','2:10'],['Replay test','7:30',1],['Shadow traffic','2 days'],['Production','—']],
+      files:{ name:'ledger', children:[
+        { name:'cmd', children:[{name:'main.go',code:'func main() {\n\tcfg := config.Load()\n\tsrv := ledger.NewServer(cfg)\n\tlog.Fatal(srv.ListenAndServe())\n}'}]},
+        { name:'internal', open:true, children:[{ name:'ledger', open:true, children:[
+          {name:'append.go',main:true,code:'func (l *Ledger) Append(ctx context.Context, cmd Command) error {\n    if seen, err := l.keys.Seen(ctx, cmd.IdempotencyKey); seen || err != nil {\n        return err\n    }\n    event := cmd.ToEvent(l.clock.Now())\n    if err := l.store.Append(ctx, event); err != nil {\n        return fmt.Errorf("append: %w", err)\n    }\n    return l.bus.Publish(ctx, event)\n}'},
+          {name:'idempotency.go',code:'func (k *Keys) Seen(ctx context.Context, key string) (bool, error) {\n    ok, err := k.redis.SetNX(ctx, "idem:"+key, 1, 24*time.Hour).Result()\n    return !ok, err\n}'}]},
+          { name:'projections', children:[{name:'balances.go',code:'func (p *Balances) Apply(e Event) {\n    p.byAccount[e.Account] += e.Amount\n}'}]}]},
+        { name:'migrations', children:[{name:'0001_events.sql',code:'create table events (\n  id bigserial primary key,\n  stream text not null,\n  payload jsonb not null,\n  created_at timestamptz default now()\n);'}]},
+        { name:'go.mod', code:'module github.com/example/ledger\n\ngo 1.23'}
+      ]}
     },
-    { slug:'relay', year:'2025', title:'Relay', tagline:'rate-limited API gateway', type:'Infrastructure', summary:'Fair queuing for 3k tenants on one cluster.', stack:['Go','Redis','Envoy'] },
-    { slug:'shipyard', year:'2024', title:'Shipyard', tagline:'internal deploy pipeline', type:'Infrastructure', summary:'Deploys went from 38 minutes to 6.', stack:['TypeScript','Actions','AWS'] },
-    { slug:'promptkit', year:'2024', title:'Promptkit', tagline:'prompt versioning CLI', type:'AI', summary:'Open source, 2.1k GitHub stars.', stack:['TypeScript','Node'] },
-    { slug:'fieldnotes', year:'2023', title:'Fieldnotes', tagline:'offline-first notes', type:'Product', summary:'CRDT sync engine for 12k weekly users.', stack:['Rust','SQLite','Swift'] }
+    { slug:'relay', theme:'rl', year:'2025', title:'Relay', tagline:'rate-limited API gateway', type:'Infrastructure', summary:'Fair queuing for 3k tenants on one cluster.', stack:['Go','Redis','Envoy','Prometheus'],
+      url:'relay.internal/tenants', sub:'A gateway that stops one noisy tenant from slowing down three thousand others.', role:'Backend engineer, owner', team:'3 engineers', time:'Mar — Oct 2025', repo:'https://github.com/', live:'',
+      context:['One customer’s batch job could slow down everyone’s API.','All tenants shared one pool of workers. A single bulk import could saturate it and push every other customer into timeouts.','I designed per-tenant fair queuing at the gateway, so heavy users slow themselves down instead of everyone else.'],
+      approach:[['Measure per tenant','Added tenant-level metrics so we could finally see who used what.'],['Shared token buckets','Limits shared across gateway nodes with atomic Redis scripts.'],['Fair queuing','Weighted queues let bursty tenants wait their turn without starving anyone.']],
+      results:[['3k','tenants on one cluster'],['−94%','timeouts caused by other tenants'],['<1 ms','added latency at p50']],
+      pipeline:[['Pull request','0:00'],['Unit tests','1:20'],['Load test','6:00',1],['Canary 10%','30 min'],['Production','—']],
+      files:{ name:'relay', children:[
+        { name:'filters', open:true, children:[
+          {name:'fairqueue.go',main:true,code:'func (q *FairQueue) Next() *Request {\n    for i := 0; i < len(q.tenants); i++ {\n        t := q.tenants[q.cursor]\n        q.cursor = (q.cursor + 1) % len(q.tenants)\n        t.deficit += t.weight\n        if t.deficit >= 1 && t.queue.Len() > 0 {\n            t.deficit--\n            return t.queue.Pop()\n        }\n    }\n    return nil\n}'},
+          {name:'ratelimit.lua',code:'local tokens = tonumber(redis.call("get", KEYS[1]) or ARGV[1])\nif tokens < 1 then return 0 end\nredis.call("set", KEYS[1], tokens - 1, "EX", 60)\nreturn 1'}]},
+        { name:'config', children:[{name:'envoy.yaml',code:'http_filters:\n  - name: relay.fairqueue\n  - name: envoy.filters.http.router'}]},
+        { name:'go.mod', code:'module github.com/example/relay\n\ngo 1.23'}
+      ]}
+    },
+    { slug:'shipyard', theme:'sy', year:'2024', title:'Shipyard', tagline:'internal deploy pipeline', type:'Infrastructure', summary:'Deploys went from 38 minutes to 6.', stack:['TypeScript','GitHub Actions','AWS','Docker'],
+      url:'shipyard.internal/deploys/4182', sub:'An internal deploy pipeline that made shipping boring again.', role:'Platform engineer', team:'2 engineers', time:'Jan — Jun 2024', repo:'', live:'',
+      context:['Deploys took 38 minutes, so people batched risky changes.','Builds ran one after another, tests weren’t cached and every service had its own deploy scripts. Slow deploys meant bigger, riskier releases.','I rebuilt the pipeline around caching, parallel jobs and one shared deploy action every service could use.'],
+      approach:[['Cache everything','Layer and dependency caching cut build time by two thirds.'],['Parallel tests','Split the suite across eight runners using timing data.'],['One deploy action','A shared, versioned action replaced 14 copies of shell scripts.']],
+      results:[['6 min','deploy time, down from 38'],['4×','more deploys per week'],['0','failed rollbacks in six months']],
+      pipeline:[['Pull request','0:00'],['Build (cached)','0:42'],['Tests × 8','1:58',1],['Staging','4:10'],['Production','6:00']],
+      files:{ name:'shipyard', children:[
+        { name:'actions', open:true, children:[{ name:'deploy', open:true, children:[
+          {name:'action.yml',main:true,code:'name: shipyard-deploy\ndescription: Build, test and ship one service\ninputs:\n  service: { required: true }\n  environment: { default: staging }\nruns:\n  using: node20\n  main: dist/index.js'},
+          {name:'index.ts',code:'const service = core.getInput("service");\nawait build(service, { cache: true });\nawait deploy(service, core.getInput("environment"));'}]}]},
+        { name:'workflows', children:[{name:'ci.yml',code:'jobs:\n  test:\n    strategy:\n      matrix: { shard: [1,2,3,4,5,6,7,8] }'}]},
+        { name:'package.json', code:'{\n  "name": "shipyard",\n  "private": true\n}'}
+      ]}
+    },
+    { slug:'promptkit', theme:'pk', year:'2024', title:'Promptkit', tagline:'prompt versioning CLI', type:'AI', summary:'Open source, 2.1k GitHub stars.', stack:['TypeScript','Node','npm'],
+      url:'~/support-bot — zsh', sub:'An open source CLI for versioning, diffing and testing prompts like code.', role:'Creator & maintainer', team:'Solo, 30+ contributors', time:'2024 — Now', repo:'https://github.com/', live:'',
+      context:['Prompts were changing in production with no history.','Teams edited prompts in dashboards and chat threads. Nobody could say what changed between two releases, or why answers got worse.','I built a small CLI that treats prompts as files: versioned, diffable and tested before they ship.'],
+      approach:[['Prompts as files','Plain Markdown in the repo, so Git history just works.'],['A diff that understands prompts','Shows changed instructions, tools and variables, not just lines.'],['Evals in one command','Run a smoke suite locally or in CI before tagging a version.']],
+      results:[['2.1k','GitHub stars'],['30+','contributors'],['18k','monthly npm downloads']],
+      pipeline:[['Pull request','0:00'],['Lint & test','0:50'],['Smoke evals','2:10',1],['Release tag','—'],['npm publish','—']],
+      files:{ name:'promptkit', children:[
+        { name:'src', open:true, children:[{ name:'commands', open:true, children:[
+          {name:'diff.ts',main:true,code:'export async function diff(a: string, b: string) {\n  const [left, right] = await Promise.all([load(a), load(b)]);\n  const changes = compare(left, right);\n  for (const c of changes) {\n    print(`${c.file}  +${c.added}  −${c.removed}`);\n  }\n  return changes.length === 0 ? 0 : 1;\n}'},
+          {name:'eval.ts',code:'export async function evalSuite(name: string) {\n  const cases = await loadSuite(name);\n  return report(await Promise.all(cases.map(run)));\n}'},
+          {name:'tag.ts',code:'export async function tag(version: string, note?: string) {\n  await git(["tag", "-a", version, "-m", note ?? version]);\n}'}]}]},
+        { name:'tests', children:[{name:'diff.test.ts',code:'test("detects changed tools", async () => {\n  expect(await diff("a", "b")).toBe(1);\n});'}]},
+        { name:'package.json', code:'{\n  "name": "promptkit",\n  "bin": { "promptkit": "dist/cli.js" }\n}'}
+      ]}
+    },
+    { slug:'fieldnotes', theme:'fn', year:'2023', title:'Fieldnotes', tagline:'offline-first notes', type:'Product', summary:'CRDT sync engine for 12k weekly users.', stack:['Rust','SQLite','Swift','CRDT'],
+      sub:'A notes app that works fully offline and syncs without conflicts.', role:'Sync engine lead', team:'3 engineers, 1 designer', time:'2022 — 2023', repo:'', live:'https://apps.apple.com/',
+      context:['Notes got lost whenever two devices edited offline.','The original app used last-write-wins sync. Edits made on a plane or in a dead zone quietly overwrote each other.','I rewrote the sync layer in Rust on top of CRDTs, so every edit merges, whatever order it arrives in.'],
+      approach:[['Local first','Every note lives in SQLite on the device; the server is just another peer.'],['CRDT merges','Text edits merge character by character, with no conflict dialogs.'],['One core, two apps','The same Rust core runs in the iOS app and the web app.']],
+      results:[['12k','weekly active users'],['0','lost notes since launch'],['40 ms','median sync time']],
+      pipeline:[['Pull request','0:00'],['cargo test','1:30'],['Sync fuzzing','5:00',1],['TestFlight','—'],['App Store','—']],
+      files:{ name:'fieldnotes', children:[
+        { name:'core', open:true, children:[{ name:'src', open:true, children:[
+          {name:'merge.rs',main:true,code:'pub fn merge(local: &mut Doc, remote: &Doc) -> Result<Changes> {\n    let missing = remote.ops_since(local.version());\n    for op in missing {\n        local.apply(op)?;\n    }\n    local.store.persist(local)?;\n    Ok(local.diff_from(remote.version()))\n}'},
+          {name:'store.rs',code:'impl Store {\n    pub fn persist(&self, doc: &Doc) -> Result<()> {\n        self.db.execute("insert into ops values (?1)", [doc.encode()])?;\n        Ok(())\n    }\n}'}]}]},
+        { name:'ios', children:[{name:'SyncView.swift',code:'struct SyncView: View {\n    @State var status = Sync.status\n    var body: some View { Label(status.text, systemImage: "checkmark") }\n}'}]},
+        { name:'Cargo.toml', code:'[package]\nname = "fieldnotes-core"\nedition = "2021"'}
+      ]}
+    }
   ],
   archive: [['2025','Talk: tracing agents in production','Conference talk','Slides ↗','#'],['2024','pgwatch-lite','Open source','GitHub ↗','#'],['2023','Load-test harness for gRPC','Internal tool','Write-up ↗','#'],['2022','Hackathon: voice notes to tasks','Prototype','Demo ↗','#']],
   posts: [
@@ -332,9 +408,70 @@ document.querySelector('.gh').href = C.github; document.querySelector('.li').hre
 document.querySelector('.yr').textContent = new Date().getFullYear();
 document.title = C.name + ' — ' + C.role;
 
+/* ============================ project UIs ============================
+   Each project's screens use that product's own colours (not the site's). */
+const TH = {
+  tw:{bg:'#0B1220',side:'#0E1628',panel:'#111A2E',text:'#E6EDF7',mu:'#7C8BA5',line:'#1E2A44',acc:'#22D3EE',acc2:'#A78BFA',accBg:'#0E3A47',bad:'#F87171',badBg:'#3B1D24',chrome:'#161E31',url:'#0B1220',dot:'#2A3550',back:'#CFDBEA'},
+  lg:{bg:'#FFFFFF',panel:'#F1F5F4',text:'#0F172A',mu:'#64748B',line:'#E2E8F0',acc:'#059669',accBg:'#D1FAE5',bad:'#DC2626',chrome:'#F1F5F9',url:'#FFFFFF',dot:'#CBD5E1',back:'#DDEFE6'},
+  rl:{bg:'#111317',text:'#F3F4F6',mu:'#8B93A1',line:'#2A2F38',acc:'#3B82F6',accBg:'#172554',bad:'#F59E0B',badBg:'#3D2E0A',chrome:'#1C1F25',url:'#111317',dot:'#3A3F48',back:'#D9E2F3'},
+  sy:{bg:'#0D1117',text:'#E6EDF3',mu:'#7D8590',line:'#30363D',acc:'#D29922',accBg:'#3B2E0B',ok:'#2EA043',chrome:'#161B22',url:'#0D1117',dot:'#30363D',log:'#010409',back:'#E4E6EA'},
+  pk:{bg:'#282A36',text:'#F8F8F2',mu:'#6272A4',acc:'#FF79C6',ok:'#50FA7B',acc2:'#BD93F9',chrome:'#21222C',url:'#282A36',dot:'#44475A',back:'#E9E2F7'},
+  fn:{phone:'#1C1917',screen:'#FFFBF0',text:'#292524',mu:'#A8A29E',line:'#EDE4CF',acc:'#B07800',accBg:'#FCEFC5',back:'#F1E6CC'}
+};
+const BX = (x,y,w,h,st='',html='') => `<div style="position:absolute;left:${x}px;top:${y}px;${w!=null?`width:${w}px;`:''}${h!=null?`height:${h}px;`:''}${st}">${html}</div>`;
+const TX = (x,y,s,size,c,o={}) => `<span style="position:absolute;${o.r!=null?`right:${o.r}px`:`left:${x}px`};top:${y}px;font-size:${size}px;line-height:1.25;color:${c};white-space:nowrap;${o.mono?'font-family:"Geist Mono",monospace;':''}${o.w?`font-weight:${o.w};`:''}${o.ls?`letter-spacing:${o.ls};`:''}">${o.raw?s:esc(s)}</span>`;
+const PL = (x,y,s,bg,c,r) => `<span style="position:absolute;${r!=null?`right:${r}px`:`left:${x}px`};top:${y}px;padding:2px 7px;border-radius:100px;background:${bg};color:${c};font:400 8px/1.4 'Geist Mono',monospace;white-space:nowrap">${esc(s)}</span>`;
+const DOT = (x,y,s,c,st='') => BX(x,y,s,s,`border-radius:50%;background:${c};${st}`);
+const POLY = (w,h,pts,c,sw) => `<polyline fill="none" stroke="${c}" stroke-width="${sw}" stroke-linejoin="round" points="${pts.map((v,i)=>`${(i/(pts.length-1)*w).toFixed(1)},${(h-v*h).toFixed(1)}`).join(' ')}"/>`;
+function chrome(th, url, W, H, body) {
+  return `<div style="position:absolute;inset:0;background:${th.bg};border:1px solid ${th.line||th.dot};border-radius:10px;overflow:hidden;box-shadow:0 24px 50px rgba(10,20,40,.16)">
+    <div style="position:absolute;left:0;top:0;right:0;height:30px;background:${th.chrome}">${[0,1,2].map(i => DOT(12+i*14,10,9,th.dot)).join('')}${BX((W-260)/2,6,260,18,`background:${th.url};border-radius:5px;font:400 9px/18px 'Geist Mono',monospace;color:${th.mu};padding-left:10px;white-space:nowrap;overflow:hidden`, esc(url))}</div>
+    <div style="position:absolute;left:0;top:30px;right:0;bottom:0">${body}</div></div>`;
+}
+const UI = {
+  tracewise(th){ const W=640,H=420,X=146,Wc=478;
+    const nav=['Traces','Evals','Datasets','Releases','Settings'].map((s,i)=>(i===1?BX(8,43+i*26,114,22,`background:${th.accBg};border-radius:4px`):'')+TX(18,47+i*26,s,11,i===1?th.acc:th.mu)).join('');
+    const kpi=[['Pass rate','93.4%','+2.1',th.acc],['Regressions','2','−5',th.bad],['Model calls','1.3M','24h',th.text]].map(([k,v,d,c],i)=>BX(X+i*162,58,154,62,`background:${th.panel};border:1px solid ${th.line};border-radius:6px`,TX(10,8,k,8,th.mu,{mono:1})+TX(10,26,v,22,c,{w:300,ls:'-.03em'})+TX(0,12,d,8,i===1?th.bad:th.acc,{mono:1,r:10}))).join('');
+    const chart=BX(X,132,Wc,130,`background:${th.panel};border:1px solid ${th.line};border-radius:6px`,TX(10,8,'Groundedness · last 30 releases',8,th.mu,{mono:1})+DOT(Wc-118,11,6,th.acc)+TX(Wc-108,8,'v14',8,th.text,{mono:1})+DOT(Wc-80,11,6,th.acc2)+TX(Wc-70,8,'baseline',8,th.text,{mono:1})+
+      `<svg style="position:absolute;left:10px;top:30px" width="${Wc-20}" height="88">${[0,1,2,3].map(i=>`<line x1="0" x2="${Wc-20}" y1="${i*29}" y2="${i*29}" stroke="${th.line}"/>`).join('')}${POLY(Wc-20,88,[.3,.32,.35,.33,.4,.38,.42,.45,.43,.48,.5,.47,.52,.55,.53,.56,.58,.57,.6,.62],th.acc2,1.5)}${POLY(Wc-20,88,[.4,.45,.42,.55,.5,.6,.58,.66,.62,.7,.74,.69,.78,.82,.8,.86,.84,.9,.88,.93],th.acc,2)}</svg>`);
+    const rows=[['case_0412','refund policy, EU','pass','0.96'],['case_0388','order lookup','fail','0.41'],['case_0371','tone, angry user','pass','0.91'],['case_0350','escalation','pass','0.88']];
+    const table=BX(X,274,Wc,104,`background:${th.panel};border:1px solid ${th.line};border-radius:6px;overflow:hidden`,['Case','Prompt','Result','Score'].map((h,i)=>TX([10,96,300,380][i],8,h,8,th.mu,{mono:1})).join('')+rows.map(([a,b,c,d],i)=>{const y=24+i*19,bad=c==='fail';return BX(0,y,Wc,1,`background:${th.line}`)+TX(10,y+5,a,9,th.text,{mono:1})+TX(96,y+5,b,9,th.text)+PL(300,y+3,c,bad?th.badBg:th.accBg,bad?th.bad:th.acc)+TX(380,y+5,d,9,bad?th.bad:th.text,{mono:1});}).join(''));
+    const body=BX(0,0,130,H-30,`background:${th.side};border-right:1px solid ${th.line}`,DOT(14,16,9,th.acc)+TX(28,13,'tracewise',12,th.text,{w:500})+nav)+TX(X,14,'Evals · support-assistant',16,th.text,{ls:'-.02em'})+TX(X,36,'Release v14 vs v13 · 1,240 cases',9,th.mu,{mono:1})+kpi+chart+table;
+    return {W,H,html:chrome(th,'tracewise.dev/evals/support-assistant',W,H,body)}; },
+  ledger(th){ const W=400,H=266;
+    const top=BX(0,0,W,26,'background:#0F172A',BX(12,8,10,10,`background:${th.acc};border-radius:3px`)+TX(28,6,'Ledger',10,'#fff',{w:500})+PL(0,6,'● live','#064E3B','#6EE7B7',10));
+    const k=[['Volume today','$2.41M','+12%'],['p99 latency','184 ms','−61%']].map(([a,v,d],i)=>BX(12+i*192,36,184,46,`background:${th.panel};border-radius:7px`,TX(8,6,a,7.5,th.mu,{mono:1})+TX(8,20,v,16,th.text,{w:300,ls:'-.03em'})+TX(0,24,d,8,th.acc,{mono:1,r:8}))).join('');
+    const ev=[['payment.captured','$129.00'],['refund.created','$42.50'],['payout.initiated','$8,400'],['payment.failed','$19.99',1],['payment.captured','$310.00'],['ledger.reconciled','—']].map(([e,a,bad],i)=>{const y=92+i*23;return BX(12,y,W-24,1,`background:${th.line}`)+DOT(12,y+9,6,bad?th.bad:th.acc)+TX(24,y+6,e,8.5,th.text,{mono:1})+TX(0,y+6,a,8.5,bad?th.bad:th.text,{mono:1,r:12});}).join('');
+    return {W,H,html:chrome(th,'ledger.internal/payments',W,H,top+k+ev)}; },
+  relay(th){ const W=400,H=266,bh=116,bars=[.9,.62,.75,.4,.55,.3,.82,.45,.6,.35,.7,.5],bw=(W-24)/12;
+    const b=bars.map((v,i)=>{const hot=i===0||i===6;return BX(12+i*bw+2,34+bh-bh*v,bw-4,bh*v,`background:${hot?th.bad:th.acc};opacity:${hot?1:(.45+v*.5)};border-radius:2px`);}).join('');
+    const lim=BX(12,34+bh*.18,W-24,1,`background:${th.bad}`)+TX(0,34+bh*.18-12,'limit',8,th.bad,{mono:1,r:12});
+    const ten=[['acme','throttled'],['globex','ok'],['initech','ok']].map(([n,s],i)=>TX(12,164+i*20,n,8.5,th.text,{mono:1})+PL(0,162+i*20,s,s==='ok'?th.accBg:th.badBg,s==='ok'?'#93C5FD':th.bad,12)).join('');
+    return {W,H,html:chrome(th,'relay.internal/tenants',W,H,TX(12,10,'Gateway · tenants',11,th.text)+TX(0,12,'req/s · 1m',8,th.mu,{mono:1,r:12})+b+lim+ten)}; },
+  shipyard(th){ const W=400,H=266;
+    const st=[['Build','0:42','d'],['Test','1:58','d'],['Eval suite','2:30','r'],['Canary 5%','—','w'],['Production','—','w']].map(([n,t,s],i)=>{const y=34+i*22;return BX(12,y+1,12,12,`border-radius:50%;box-sizing:border-box;background:${s==='d'?th.ok:(s==='r'?th.acc:th.bg)};border:1.5px solid ${s==='w'?th.line:(s==='r'?th.acc:th.ok)}`)+(i<4?BX(17.5,y+14,1,8,`background:${th.line}`):'')+TX(32,y,n,10,s==='w'?th.mu:th.text)+TX(0,y+1,t,8,th.mu,{mono:1,r:12});}).join('');
+    const logs=BX(12,150,W-24,76,`background:${th.log};border:1px solid ${th.line};border-radius:6px`,['$ make eval SUITE=deploy','running 412 cases…','✓ groundedness 0.94','✓ latency p95 1.1s','… tone 61%'].map((l,i)=>TX(10,7+i*13,l,7.5,l[0]==='✓'?th.ok:(i===4?th.acc:th.mu),{mono:1})).join(''));
+    return {W,H,html:chrome(th,'shipyard.internal/deploys/4182',W,H,TX(12,10,'Deploy #4182 · main',11,th.text)+PL(0,10,'● running',th.accBg,th.acc,12)+st+logs)}; },
+  promptkit(th){ const W=400,H=266,c=(s,col)=>`<span style="color:${col}">${esc(s)}</span>`;
+    const L=[[['$ ',th.ok],['promptkit diff support@v13 support@v14',th.text]],[['  system.md        ',th.text],['+4  ',th.ok],['−2',th.acc]],[['  tools/refund.md  ',th.text],['+1  ',th.ok],['−0',th.mu]],[],[['$ ',th.ok],['promptkit eval --suite smoke',th.text]],[['  ████████████████',th.acc2],['░░░░  82%',th.mu]],[['  38 passed',th.ok],[' · ',th.mu],['2 failed',th.acc],[' · 0 skipped',th.mu]],[],[['$ ',th.ok],['promptkit tag v14 --note ',th.text],['"safer refunds"',th.acc]],[['  ✓ tagged support@v14',th.ok]]];
+    const body=`<div style="position:absolute;inset:0;background:${th.bg};padding:12px 14px;font:400 9px/19px 'Geist Mono',monospace;white-space:pre">${L.map(l=>l.map(([s,col])=>c(s,col)).join('')||' ').join('\n')}\n<span style="display:inline-block;width:6px;height:11px;background:${th.text};vertical-align:middle;animation:pulse 1.2s steps(1) infinite"></span></div>`;
+    return {W,H,html:chrome(th,'~/support-bot — zsh',W,H,body)}; },
+  fieldnotes(th){ const W=400,H=300;
+    const notes=['Design review','Grocery list','Book notes','Trip — Hunza'].map((n,i)=>{const y=60+i*40;return BX(12,y,114,1,`background:${th.line}`)+TX(12,y+8,n,10,th.text)+BX(12,y+24,80-i*12,4,`background:${th.line};border-radius:2px`)+(i?'':DOT(120,y+11,6,th.acc));}).join('');
+    const screen=BX(6,6,138,320,`background:${th.screen};border-radius:20px;overflow:hidden`,BX(47,8,44,12,`background:${th.phone};border-radius:10px`)+TX(12,30,'Notes',15,th.text,{w:500,ls:'-.02em'})+PL(84,33,'synced',th.accBg,th.acc)+notes);
+    const card=BX(250,236,120,46,`background:${th.screen};border:1px solid ${th.line};border-radius:10px;box-shadow:0 6px 14px rgba(60,40,0,.12)`,TX(10,8,'2 edits merged',10,th.text)+TX(10,25,'CRDT · offline',8,th.acc,{mono:1}));
+    return {W,H,html:`<div style="position:absolute;inset:0;background:${th.back};overflow:hidden">${BX(125,16,150,332,`background:${th.phone};border-radius:26px`,screen)}${card}</div>`,device:true}; }
+};
+const shot = p => { const th = TH[p.theme] || TH.tw; const u = (UI[p.slug] || UI.ledger)(th);
+  return `<div class="fit" data-w="${u.W}" style="aspect-ratio:${u.W}/${u.H}"><div class="shot" style="width:${u.W}px;height:${u.H}px">${u.html}</div></div>`; };
+const isDevice = p => p.slug === 'fieldnotes';
+const thumb = (p, extra='') => `<div class="pthumb ${isDevice(p)?'dev':''}" style="--back:${(TH[p.theme]||TH.tw).back}">${shot(p)}${extra}</div>`;
+const fitRO = new ResizeObserver(es => es.forEach(e => { const s = e.target.firstElementChild; if (s) s.style.transform = `scale(${e.contentRect.width / +e.target.dataset.w})`; }));
+const fitAll = root => root.querySelectorAll('.fit').forEach(f => fitRO.observe(f));
+
 const projRow = p => `<a class="prow" href="${esc(href(p))}" data-slug="${esc(p.slug)}"><span class="mono mu yr">${esc(p.year)}</span><h3>${esc(p.title)} — ${esc(p.tagline)}</h3><span class="sum">${esc(p.summary)}</span><span class="stack">${chips(p.stack.slice(0,3))}</span><span class="arr">${ARR(20)}</span></a>`;
 const traceHTML = (p, full) => { const rows = p.trace || [['request',0,1]]; return `<div class="trace"><div class="tb"><span>${esc(p.slug)} / traces / req_8f2a</span><span class="tags"><span>model: v14</span><span>eval: pass 0.93</span><span>1.42s</span></span></div><div class="body">${rows.map(([n,s,l,d,c]) => `<div class="tr ${c==='hi'?'hi':''}"><span style="padding-left:${(d||0)*16}px">${esc(n)}</span><div class="lane"><i class="b ${c||''}" style="left:${s*100}%;width:${Math.max(l*100,1)}%;animation-delay:${s*.6}s"></i></div></div>`).join('')}</div></div>`; };
-const previewHTML = p => { const rows = (p.trace || [['request',0,1],['work',.1,.6,1,'hi'],['respond',.8,.2,1]]).slice(0,6); return `<div class="ph"><span>trace · ${esc(p.slug)}</span><b>${esc(p.year)}</b></div>${rows.map(([n,s,l,,c]) => `<div class="r"><span>${esc(n)}</span><div style="position:relative;height:8px"><i class="bar ${c==='hi'?'hi':''}" style="position:absolute;left:${s*100}%;width:${Math.max(l*100,3)}%"></i></div></div>`).join('')}`; };
+const previewHTML = p => thumb(p);
 
 /* ============================ pages ============================ */
 const PAGES = {
@@ -369,12 +506,17 @@ const PAGES = {
   </div>`,
 
   work: () => {
-    const types = ['All', ...new Set(C.projects.map(p => p.type))];
+    const types = ['All', ...new Set(C.projects.map(p => p.type))], fp = C.projects.find(p => p.featured) || C.projects[0];
     return `<div class="view">
-    <div class="phead wrap"><h1 class="big">Work<sup class="mono mu" style="font-size:14px;margin-left:12px;vertical-align:top">(${String(C.projects.length).padStart(2,'0')})</sup></h1><p>Systems, tools and products I’ve built or led. Projects with a case study open it; the rest link to the code.</p></div>
+    <div class="phead wrap"><h1 class="big">Work<sup class="mono mu" style="font-size:14px;margin-left:12px;vertical-align:top">(${String(C.projects.length).padStart(2,'0')})</sup></h1><p>Systems, tools and products I’ve built or led. Each one opens a full case study.</p></div>
     <div class="filters wrap mono" role="group" aria-label="Filter projects">${types.map((t,i) => `<button class="fbtn mono" aria-pressed="${i===0}" data-f="${esc(t)}">${esc(t)} (${t==='All'?C.projects.length:C.projects.filter(p=>p.type===t).length})</button>`).join('')}
-      <div class="vtog"><button class="mono" aria-pressed="true" data-v="list">List</button><button class="mono" aria-pressed="false" data-v="grid">Grid</button></div></div>
-    <section class="wrap" style="padding-bottom:96px"><div id="plist" class="plist">${C.projects.map(projRow).join('')}</div></section>
+      <div class="vtog"><button class="mono" aria-pressed="false" data-v="list">List</button><button class="mono" aria-pressed="true" data-v="grid">Grid</button></div></div>
+    <section class="wrap" id="featured" data-type="${esc(fp.type)}" style="padding-top:8px">
+      <div class="fhead"><div>${mono('Featured — '+fp.year+' · '+fp.type)}<h2>${esc(fp.title)} — ${esc(fp.tagline)}</h2></div><a class="btn solid mono" href="${esc(href(fp))}">Read case study ${ARR(14)}</a></div>
+      <a class="stage" href="${esc(href(fp))}" style="background:${(TH[fp.theme]||TH.tw).back}" aria-label="Open ${esc(fp.title)} case study">${shot(fp)}</a>
+      <div class="fmeta">${[['Role',fp.role],['Impact',(fp.results&&fp.results[1]?fp.results[1].join(' '):fp.summary)],['Stack',fp.stack.slice(0,3).join(' · ')],['Year',fp.year]].map(([k,v]) => `<div>${mono(k)}<span>${esc(v)}</span></div>`).join('')}</div>
+    </section>
+    <section class="s wrap"><div class="shead" id="ghead"><h2 class="t">All projects</h2><span class="mu">Hover a card to preview, click to open.</span></div><div id="plist" class="pgrid"></div></section>
     <section class="s wrap band-w">
       <div class="shead"><h2 class="t">Archive</h2><span class="mu">Smaller things, experiments and talks.</span></div>
       <table class="tbl"><thead><tr class="mono mu"><th>Year</th><th>Project</th><th>Type</th><th>Link</th></tr></thead><tbody>${C.archive.map(([y,p,t,l,h]) => `<tr><td class="mono mu">${esc(y)}</td><td>${esc(p)}</td><td class="mono mu">${esc(t)}</td><td><a href="${esc(h)}">${esc(l)}</a></td></tr>`).join('')}</tbody></table>
@@ -427,7 +569,7 @@ const PAGES = {
       <div class="cs-meta">${[['Role',p.role],['Team',p.team],['Timeline',p.time]].map(([k,v]) => `<div>${mono(k)}<span>${esc(v)}</span></div>`).join('')}<div>${mono('Links')}<span>${p.repo?`<a href="${esc(p.repo)}" target="_blank" rel="noopener">Repo ↗</a>`:'Private repo'}${p.live?` &nbsp; <a href="${esc(p.live)}" target="_blank" rel="noopener">Live ↗</a>`:''}</span></div></div>
       <div class="stackrow">${chips(p.stack)}</div>
     </div>
-    <div class="wrap">${traceHTML(p)}</div>
+    <div class="wrap">${p.hero === 'trace' ? traceHTML(p) : `<div class="stage ${isDevice(p)?'dev':''}" style="background:${(TH[p.theme]||TH.tw).back}">${shot(p)}</div>`}</div>
     <nav class="sindex wrap mono" aria-label="Sections">${secs.map(([id,n],k) => `<a href="#case-${esc(p.slug)}" data-sec="${id}" class="${k?'':'on'}">${n}</a>`).join('')}</nav>
     <section class="s wrap ctx" id="context"><div>${mono('Context')}<h2>${esc(p.context[0])}</h2></div><div>${p.context.slice(1).map(t => `<p>${esc(t)}</p>`).join('')}</div></section>
     <section class="s wrap band-w" id="approach">${mono('Approach')}<div class="cols" style="margin-top:48px">${p.approach.map(([t,b]) => `<div class="col" style="gap:14px"><h3 style="font-size:26px">${esc(t)}</h3><p>${esc(b)}</p></div>`).join('')}</div></section>
@@ -469,7 +611,7 @@ function initPreview() {
   let tx = 0, ty = 0, x = 0, y = 0, raf;
   const step = () => { x += (tx-x)*.18; y += (ty-y)*.18; pv.style.left = x+'px'; pv.style.top = y+'px'; raf = requestAnimationFrame(step); };
   document.querySelectorAll('.prow').forEach(r => {
-    r.addEventListener('pointerenter', e => { const p = C.projects.find(q => q.slug === r.dataset.slug); pv.innerHTML = previewHTML(p); tx = x = e.clientX + 200; ty = y = e.clientY; pv.classList.add('on'); cancelAnimationFrame(raf); step(); });
+    r.addEventListener('pointerenter', e => { const p = C.projects.find(q => q.slug === r.dataset.slug); pv.innerHTML = previewHTML(p); fitAll(pv); tx = x = e.clientX + 200; ty = y = e.clientY; pv.classList.add('on'); cancelAnimationFrame(raf); step(); });
     r.addEventListener('pointermove', e => { tx = e.clientX + 200; ty = e.clientY; });
     r.addEventListener('pointerleave', () => { pv.classList.remove('on'); cancelAnimationFrame(raf); });
   });
@@ -490,7 +632,7 @@ function initTree(p) {
     if (b.dataset.dir) { const li = b.parentElement, ul = li.querySelector(':scope > ul'); if (Date.now() - (+li.dataset.hov || 0) < 700) return; const open = li.getAttribute('aria-expanded') !== 'true'; li.setAttribute('aria-expanded', open); ul.hidden = !open; }
     else show(b.dataset.file); });
   tree.addEventListener('pointerover', e => { const b = e.target.closest('[data-dir]'); if (b && matchMedia('(hover:hover)').matches) { const li = b.parentElement; if (li.getAttribute('aria-expanded') !== 'true') li.dataset.hov = Date.now(); li.setAttribute('aria-expanded', 'true'); li.querySelector(':scope > ul').hidden = false; } });
-  const first = Object.keys(files).find(k => k.endsWith('runner.py')) || Object.keys(files)[0]; if (first) show(first);
+  const first = Object.keys(files).find(k => files[k].main) || Object.keys(files)[0]; if (first) show(first);
 }
 
 function initSpy() {
@@ -501,14 +643,21 @@ function initSpy() {
   spyObserver = io;
 }
 
+const cardHTML = p => `<a class="pcard" href="${esc(href(p))}">${thumb(p, `<span class="open mono">Open case study ${ARR(12)}</span>`)}<div class="pm">${mono(p.year+' · '+p.type)}${ARR(16)}</div><h3>${esc(p.title)} — ${esc(p.tagline)}</h3><p>${esc(p.summary)}</p><div class="stackrow">${chips(p.stack.slice(0,3))}</div></a>`;
 function initWork() {
   const list = document.getElementById('plist'); if (!list) return;
-  let filter = 'All', view = 'list';
+  const feat = document.getElementById('featured'), fp = C.projects.find(p => p.featured) || C.projects[0], ghead = document.querySelector('#ghead h2');
+  let filter = 'All', view = 'grid', first = true;
   const render = () => { const items = C.projects.filter(p => filter === 'All' || p.type === filter);
+    const showFeat = view === 'grid' && items.includes(fp); feat.hidden = !showFeat;
+    ghead.textContent = view === 'grid' ? (showFeat ? 'All projects' : filter) : 'All projects';
     if (view === 'list') { list.className = 'plist'; list.innerHTML = items.map(projRow).join(''); initPreview(); }
-    else { list.className = 'pgrid'; list.innerHTML = items.map(p => `<a class="pcard" href="${esc(href(p))}"><div class="thumb trace" style="font-size:10px">${(p.trace||[['request',0,1],['work',.1,.6,1,'hi'],['respond',.8,.2,1]]).slice(0,5).map(([n,s,l,,c]) => `<div class="tr" style="height:22px;grid-template-columns:90px 1fr"><span>${esc(n)}</span><div class="lane" style="height:6px"><i class="b ${c||''}" style="height:6px;left:${s*100}%;width:${Math.max(l*100,3)}%"></i></div></div>`).join('')}</div>${mono(p.year)}<h3>${esc(p.title)} — ${esc(p.tagline)}</h3><span class="mu">${esc(p.summary)}</span><div class="stackrow">${chips(p.stack.slice(0,3))}</div></a>`).join(''); } };
+    else { list.className = 'pgrid'; list.innerHTML = items.filter(p => p !== fp || !showFeat).map(cardHTML).join(''); fitAll(list); }
+    if (!RM && !first) list.querySelectorAll('.pcard, .prow').forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: i * 60, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
+    first = false; };
   document.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => { filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); }));
   document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => { view = b.dataset.v; document.querySelectorAll('[data-v]').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); }));
+  render();
 }
 
 function initForm() {
@@ -540,7 +689,7 @@ function initMotion(root) {
     if (el.dataset.count != null) countUp(el);
     setTimeout(() => { el.removeAttribute('data-r'); el.style.setProperty('--d', 0); }, 1500); }), { rootMargin: '0px 0px -8% 0px', threshold: .12 });
   root.querySelectorAll('h1.big, h2.t, .ctx h2, .ab h1, .next b, #footer h2').forEach(el => { splitWords(el); revealIO.observe(el); });
-  const groups = ['.meta > div', '.cs-meta > div', '.plist > .prow', '.cols > .col', '.posts > .post', '.xrow', '.tool', '.xp', '.wrow', '.crow', '.figs > div', '.pipe > div', '.pgrid > .pcard', '.tbl tbody tr', '.now > span', '.ctas', '.stackrow', '.lead', '.cs-head .sub', '.phead p', '.shead > :not(h2)', '.explorer', '.trace', '.field', '.portrait', 'form.msg', '.ab p', '.ctx p', '.frow', '.base'];
+  const groups = ['.meta > div', '.cs-meta > div', '.plist > .prow', '.cols > .col', '.posts > .post', '.xrow', '.tool', '.xp', '.wrow', '.crow', '.figs > div', '.pipe > div', '.pgrid > .pcard', '.stage', '.fmeta > div', '.fhead', '.tbl tbody tr', '.now > span', '.ctas', '.stackrow', '.lead', '.cs-head .sub', '.phead p', '.shead > :not(h2)', '.explorer', '.trace', '.field', '.portrait', 'form.msg', '.ab p', '.ctx p', '.frow', '.base'];
   root.querySelectorAll(groups.join(',')).forEach(el => { if (el.matches('.split')) return; el.setAttribute('data-r', '');
     const sibs = [...el.parentElement.children].filter(c => c.hasAttribute('data-r')); el.style.setProperty('--d', Math.min(sibs.indexOf(el), 8)); revealIO.observe(el); });
   root.querySelectorAll('.prow, .xrow, .wrow, .crow, .xp, .col, .meta, .cs-meta, .figs > div, .now').forEach(el => { el.classList.add('ld');
@@ -594,7 +743,7 @@ function render(h) {
   document.querySelectorAll('.links a').forEach(a => { if (a.getAttribute('href') === '#' + (page === 'case' ? 'work' : page)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const dc = document.getElementById('dots'); if (dc) cleanup = initDots(dc);
   const pc = document.getElementById('portrait'); if (pc) cleanup = initDots(pc, { gap: 14, cx: .5, cy: .45, oval: true });
-  initPreview(); initWork(); initForm(); if (proj) { initTree(proj); initSpy(); }
+  fitAll(app); initPreview(); initWork(); initForm(); if (proj) { initTree(proj); initSpy(); }
   bindCopy(); tick(); scrollTo(0, 0); closeMenu();
   initMotion(document); initScrollFx(page);
 }

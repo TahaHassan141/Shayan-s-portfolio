@@ -33,8 +33,19 @@ h2.t{font-weight:300;font-size:clamp(36px,4.2vw,56px);letter-spacing:-.04em;line
 .btn:hover{border-color:var(--ink)}
 :focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:4px}
 .chip{display:inline-block;padding:4px 10px;border:1px solid var(--ln);border-radius:100px;font:400 12px/1.4 "Geist Mono",monospace;color:var(--ink2)}
-.view{animation:in .5s cubic-bezier(.2,.7,.2,1)}
-@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+:root{--ease:cubic-bezier(.2,.8,.2,1);--ease-io:cubic-bezier(.7,0,.2,1)}
+/* motion: scroll reveals */
+.js [data-r]{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .9s var(--ease);transition-delay:calc(var(--d,0)*70ms)}
+.js [data-r].in{opacity:1;transform:none}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.js .split .w>span{display:inline-block;transform:translateY(108%);transition:transform 1s var(--ease);transition-delay:calc(var(--i,0)*55ms)}
+.js .split.in .w>span{transform:none}
+.ld{position:relative;border-top-color:transparent!important}
+.ld::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--lc,var(--ln));transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease-io);transition-delay:calc(var(--d,0)*70ms)}
+.ld.in::before{transform:none}
+#curtain{position:fixed;inset:0;z-index:90;background:#0a0a0a;color:#f7f7f7;display:grid;place-items:center;transform:translateY(100%);pointer-events:none}
+#curtain span{color:var(--or)}
+#progress{position:fixed;left:0;top:0;z-index:50;height:2px;width:100%;background:var(--or);transform:scaleX(0);transform-origin:left}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -206,6 +217,8 @@ form.msg textarea{min-height:160px;resize:vertical}form.msg input:focus,form.msg
 
 <div class="preview" id="preview" aria-hidden="true"></div>
 <div class="toast mono" id="toast" role="status"></div>
+<div id="curtain" aria-hidden="true"><span class="mono" id="curtainLabel"></span></div>
+<div id="progress" aria-hidden="true"></div>
 
 <footer id="footer">
   <span class="mono" style="color:var(--or)">Say hello</span>
@@ -505,10 +518,72 @@ function initForm() {
     location.href = `mailto:${C.email}?subject=${sub}&body=${body}`; toast('Opening your email app…'); });
 }
 
-let cleanup = null, spyObserver = null;
+
+/* ============================ motion ============================ */
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!RM) document.documentElement.classList.add('js');
+let revealIO = null, scrollFns = [];
+function splitWords(el) {
+  if (el.dataset.split) return; el.dataset.split = 1; let i = 0;
+  const walk = n => { for (const c of [...n.childNodes]) {
+    if (c.nodeType === 3) { const frag = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(p => { if (!p) return; if (/^\s+$/.test(p)) { frag.append(' '); return; }
+        const w = document.createElement('span'); w.className = 'w'; const inner = document.createElement('span'); inner.textContent = p; inner.style.setProperty('--i', i++); w.append(inner); frag.append(w); });
+      c.replaceWith(frag); }
+    else if (c.nodeType === 1 && c.tagName !== 'BR' && c.tagName !== 'SUP') walk(c); } };
+  walk(el); el.classList.add('split');
+}
+function initMotion(root) {
+  if (RM) return;
+  if (revealIO) revealIO.disconnect();
+  revealIO = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; const el = en.target; el.classList.add('in'); revealIO.unobserve(el);
+    if (el.dataset.count != null) countUp(el);
+    setTimeout(() => { el.removeAttribute('data-r'); el.style.setProperty('--d', 0); }, 1500); }), { rootMargin: '0px 0px -8% 0px', threshold: .12 });
+  root.querySelectorAll('h1.big, h2.t, .ctx h2, .ab h1, .next b, #footer h2').forEach(el => { splitWords(el); revealIO.observe(el); });
+  const groups = ['.meta > div', '.cs-meta > div', '.plist > .prow', '.cols > .col', '.posts > .post', '.xrow', '.tool', '.xp', '.wrow', '.crow', '.figs > div', '.pipe > div', '.pgrid > .pcard', '.tbl tbody tr', '.now > span', '.ctas', '.stackrow', '.lead', '.cs-head .sub', '.phead p', '.shead > :not(h2)', '.explorer', '.trace', '.field', '.portrait', 'form.msg', '.ab p', '.ctx p', '.frow', '.base'];
+  root.querySelectorAll(groups.join(',')).forEach(el => { if (el.matches('.split')) return; el.setAttribute('data-r', '');
+    const sibs = [...el.parentElement.children].filter(c => c.hasAttribute('data-r')); el.style.setProperty('--d', Math.min(sibs.indexOf(el), 8)); revealIO.observe(el); });
+  root.querySelectorAll('.prow, .xrow, .wrow, .crow, .xp, .col, .meta, .cs-meta, .figs > div, .now').forEach(el => { el.classList.add('ld');
+    if (el.matches('.col, .crow:first-child')) el.style.setProperty('--lc', 'var(--ink)'); if (el.matches('.figs > div')) el.style.setProperty('--lc', '#404040'); revealIO.observe(el); });
+  root.querySelectorAll('.figs b').forEach(b => { b.dataset.count = b.textContent; });
+  bindMagnetic(root);
+}
+function countUp(el) { const m = el.dataset.count.match(/^([−-]?)(\d+(?:\.\d+)?)(.*)$/); if (!m) return; const [, sign, num, suf] = m, end = parseFloat(num), t0 = performance.now(), dur = 1400;
+  const f = now => { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(2, -10 * p); el.textContent = sign + (Number.isInteger(end) ? Math.round(end * e) : (end * e).toFixed(1)) + suf; if (p < 1) requestAnimationFrame(f); else el.textContent = el.dataset.count; };
+  requestAnimationFrame(f); }
+function bindMagnetic(root) { if (!matchMedia('(hover:hover)').matches) return;
+  root.querySelectorAll('.btn.solid, .next svg').forEach(b => { b.style.transition = 'transform .4s var(--ease)';
+    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width/2) * .18}px, ${(e.clientY - r.top - r.height/2) * .3}px)`; });
+    b.addEventListener('pointerleave', () => { b.style.transform = ''; }); }); }
+function initScrollFx(page) { scrollFns = []; const bar = document.getElementById('progress'); bar.style.transform = 'scaleX(0)';
+  if (RM) return;
+  if (page === 'home') { const h1 = app.querySelector('.hero h1'), fld = app.querySelector('.field');
+    scrollFns.push(y => { if (y > innerHeight * 1.2) return; h1.style.transform = `translateY(${y * .18}px)`; fld.style.transform = `translateY(${y * -.06}px) scale(${1 + y * .00012})`; }); }
+  if (page === 'case') { const tr = app.querySelector('.trace');
+    scrollFns.push(y => { const max = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`; });
+    if (tr) scrollFns.push(y => { const r = tr.getBoundingClientRect(), p = Math.max(0, Math.min(1, 1 - r.top / innerHeight)); tr.style.transform = `scale(${.94 + p * .06})`; tr.style.borderRadius = (16 - p * 8) + 'px'; }); }
+  onScroll(); }
+let ticking = false;
+function onScroll() { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; const y = scrollY; scrollFns.forEach(f => f(y)); }); }
+addEventListener('scroll', onScroll, { passive: true });
+const curtain = document.getElementById('curtain');
+async function transition(label, swap) {
+  if (RM || !curtain.animate) { swap(); return; }
+  document.getElementById('curtainLabel').textContent = label;
+  await curtain.animate([{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }], { duration: 480, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' }).finished;
+  swap();
+  await curtain.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], { duration: 620, delay: 120, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' }).finished;
+  curtain.animate([{ transform: 'translateY(100%)' }], { duration: 0, fill: 'forwards' });
+}
+
+let cleanup = null, spyObserver = null, firstLoad = true;
 function route() {
   const h = (location.hash || '#home').slice(1);
   if (h === 'top') { scrollTo({ top: 0, behavior: 'smooth' }); history.replaceState(null, '', location.pathname + location.search); return; }
+  const label = h.startsWith('case-') ? (C.projects.find(p => 'case-' + p.slug === h)?.title || 'Work') : (h.charAt(0).toUpperCase() + h.slice(1));
+  if (firstLoad) { firstLoad = false; render(h); } else transition(label, () => render(h));
+}
+function render(h) {
   if (cleanup) { cleanup(); cleanup = null; } if (spyObserver) { spyObserver.disconnect(); spyObserver = null; }
   document.getElementById('preview').classList.remove('on');
   let page = 'home', proj;
@@ -521,6 +596,7 @@ function route() {
   const pc = document.getElementById('portrait'); if (pc) cleanup = initDots(pc, { gap: 14, cx: .5, cy: .45, oval: true });
   initPreview(); initWork(); initForm(); if (proj) { initTree(proj); initSpy(); }
   bindCopy(); tick(); scrollTo(0, 0); closeMenu();
+  initMotion(document); initScrollFx(page);
 }
 
 function bindCopy() { document.querySelectorAll('[data-copy]').forEach(b => { if (b.dataset.bound) return; b.dataset.bound = 1;
